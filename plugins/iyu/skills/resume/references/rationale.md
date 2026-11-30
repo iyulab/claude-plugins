@@ -72,3 +72,12 @@ overridden one decision at a time.
 The confirmed revision is not written into `CLAUDE.md`/`AGENTS.md` by `resume` itself (rule 1: it
 writes only `HANDOFF.md`). It lands as a 비코드 item in `## Next`, so the next working session
 persists it to wherever the criterion lives — the same route every other doc change takes.
+
+## Why a stage's next step is an H row, not a new marker
+
+A consumer reported (docket #3362) that with an open stage, "…, start" left the stage untouched: the card
+had listed `/iyu:drive` as a row that waited on an approval, and the owner reasonably read "start" as
+opening it. The command cannot be invoked by the model at all (`disable-model-invocation`), so it was never
+an approval-shaped wait — it is the self-run test's third row, "a command only a user may invoke". Routing
+it there reuses an existing shape instead of adding a fourth marker (`[owner types]`) that would need its
+own reply grammar, and it puts the step where owners already look for what only they can do.

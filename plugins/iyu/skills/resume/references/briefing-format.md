@@ -62,6 +62,12 @@ read again after the code list has scrolled away.
 > `H1` Add the repo to the release app's installation — a settings screen only the account holder can open.
 > Blocks: central publishing for it.
 
+A stage contract's next step is an `H` too: `/iyu:drive` and `/iyu:charter` are user-invoked only, so the
+agent cannot run them whatever the owner has approved.
+
+> `H2` Run the open stage: type `/iyu:drive S6` — the command can only be invoked by the user.
+> Blocks: the stage's failing scenarios and every row marked `[after H2]`.
+
 **D** — the decision and how to reverse it:
 
 > `D2` Hotfix lane stays exempt from the 7-day train. **To correct:** drop the exemption line in the cadence file.
@@ -83,6 +89,9 @@ State these lines in the card, adapted to the codes present:
 - **"Q2 → alternative"** or **"revert D3"** → the override. Step 5 asks the one alignment question
   (which criterion weighed differently) and records the answer.
 - **"…, start"** → the explicit instruction step 6 requires: begin the `[auto]` work in the listed order.
+  It runs the `[auto]` rows only. With a stage open, the Reply line says so: *the open stage's next step is
+  yours to type (`/iyu:drive <stage>`); "start" does not run it* — not even a blanket autonomy or
+  verification approval reaches a user-invoked command.
 - **No reply** → `Q` and `D` stand, no `G` runs, no `H` is assumed done.
 
 A reply may also use the durable ids (`HD-12 approve`). If a reply could be read two ways, ask once — do

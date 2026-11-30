@@ -73,7 +73,7 @@ not from the entry's wording.
 |---|---|
 | The agent can run it, and no gate covers it | Not an entry: a `## Next` row, `[auto]` |
 | The agent can run it, but it is an act the project leaves to a human (push, publish, issue registration, spend, a message leaving the organization, a write to production or to access and security settings) | **G** — the gate shape above: the owner says yes, the agent runs it |
-| The agent cannot run it: a physical step, a screen only the account holder can open, two-factor authentication, a command only a user may invoke, a secret or a fact only the owner holds, an appointment only the owner can make | **H** — the entry keeps this step only, and its `Blocker` line says what stops the agent |
+| The agent cannot run it: a physical step, a screen only the account holder can open, two-factor authentication, a command only a user may invoke (a stage's `/iyu:drive` · `/iyu:charter`), a secret or a fact only the owner holds, an appointment only the owner can make | **H** — the entry keeps this step only, and its `Blocker` line says what stops the agent |
 
 "Can" never means "could find a way". A step that needs credentials the project's access notes do not
 point to, a way around a bot check or a login wall, or access granted for another purpose is one the

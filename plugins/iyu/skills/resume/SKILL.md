@@ -50,7 +50,10 @@ step 3's judgment in what changed since, it does not redo the archaeology.
 `evidence/` file, and lead the synthesis with the open stage: its id, scenarios passing x/y, the latest
 verdict, and every `owner_decisions` entry still `open` — each with the stage it opens, the one that
 unlocks the most first. The next step it proposes is `/iyu:drive` (or `/iyu:charter` when the stage is
-`passed` and the next is `upcoming`). A stage whose newest evidence is `fail`/`unverified` with
+`passed` and the next is `upcoming`) — both are user-invoked only (`disable-model-invocation`), so by
+step 4's self-run test that step is an **H** row ("type `/iyu:drive <stage>`"), never an `[auto]` row
+and never an `[after Gn]` that a yes from the owner would open; whatever depends on it is
+`[after Hn]`. A stage whose newest evidence is `fail`/`unverified` with
 `status: open` is an interrupted drive; say so.
 
 No `HANDOFF.md` → say so, point at `ROADMAP.md` or `/iyu:backlog-discover` if neither exists, and
@@ -261,7 +264,8 @@ card** — always this order, an empty block is one line ("None"), the labels in
 6. **Reply** — the grammar and one example built from this card's codes: "adopt all" confirms every Q
    at its recommendation and every D and opens **no** G or H; "approve G1 G3" opens exactly those
    acts; "Q2 → alternative" / "revert D3" overrides (step 5 then asks which criterion differed); ", start"
-   is the explicit instruction below; no reply leaves Q and D standing and runs no G.
+   is the explicit instruction below and runs the `[auto]` rows only — with a stage open, say that the
+   stage's own next step is the owner's to type; no reply leaves Q and D standing and runs no G.
 
 Number rows per briefing (`Q1`, `G2`), with the durable id beside it when one exists (`HD-12`). Row
 shapes, guards and a worked example: [references/briefing-format.md](${CLAUDE_SKILL_DIR}/references/briefing-format.md).
