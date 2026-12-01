@@ -10,6 +10,8 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+## [1.55.1] — 2026-12-02
+
 ### Fixed
 
 - **Resume's card no longer promises a stage drive that "start" cannot run.** With an `open` stage the next step is `/iyu:drive` (or `/iyu:charter`), both user-invoked only, yet the card listed it as an `[after Gn]` row and ended "…, start" as if that began the stage — so an owner's "adopt all, approve G*, start" opened nothing on the main thread and nothing said why. The step now goes through the self-run test as an `H` row ("type `/iyu:drive <stage>`"), dependants are `[after Hn]`, and the Reply line states that "start" runs the `[auto]` rows only. No new row marker: the existing H shape already carries "a command only a user may invoke".
