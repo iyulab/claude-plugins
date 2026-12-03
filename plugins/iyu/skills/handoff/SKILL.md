@@ -59,6 +59,31 @@ undecided (step 6) — cleanup and continuity-doc upkeep, nothing more.
 `$ARGUMENTS`, when given, narrows what to cover (a submodule, a phase, "just the decisions").
 Without it, cover the whole session.
 
+## Rules
+
+1. **Remaining work only.** Completed work belongs in `HISTORY.md`. Every run enforces this, not
+   just runs where something was completed.
+2. **Evidence over assertion.** Test/build claims carry their output or are marked unverified.
+3. **Commit toward a clean tree, but never guess.** See ## Commit — every logical unit you can
+   confidently attribute (this session's work, pre-existing uncommitted leftovers, and the handoff's
+   own doc edits) gets committed; anything ambiguous is left alone and reported instead. Never push.
+4. **Do not implement.** If step 2 surfaces a defect, record it — fixing it starts a new session's
+   work and leaves the handoff describing a state that no longer exists.
+5. **Flag, don't brief — but only where a decision exists.** A decision-class entry leaves as one
+   line naming the choice; generating options, a cross-lens read, or a recommendation here is
+   `/iyu:resume`'s job, not this skill's. An **empty** section is a complete one: if nothing left
+   needs the human, "None" is the finding, not a slot to fill. And if you can already see the answer
+   *and* it is reversible, it belongs in "Decided this session", not here.
+6. **One root per handoff.** In an umbrella repo, several submodules touched means several handoffs,
+   each in its own root.
+7. **Model-invoked runs announce first.** When this skill starts without an explicit user invocation
+   (`/iyu:handoff`) — including when `/iyu:run-cycle` invokes it at the end of a run — say in one line
+   that a handoff is running and why, *before* touching any file —
+   the rewrite is reversible, but a silent one still surprises whoever is reading the conversation.
+8. **Point, don't brief, when `## Next` is empty.** Scope the goal-gap review as next and name
+   `/iyu:backlog-discover`; do not produce
+   options, a cross-lens read, or a recommendation — see step 4. That stays `resume`'s job.
+
 ## Process
 
 ### 1. Resolve the continuity root
@@ -333,28 +358,3 @@ session that never got committed) are in scope, not just this session's own edit
 5. **The report carries the real result.** "State of play" states the actual post-commit `git status`,
    not an aspiration — if something is still uncommitted, that is itself a finding to hand to whoever
    reads the handoff next.
-
-## Rules
-
-1. **Remaining work only.** Completed work belongs in `HISTORY.md`. Every run enforces this, not
-   just runs where something was completed.
-2. **Evidence over assertion.** Test/build claims carry their output or are marked unverified.
-3. **Commit toward a clean tree, but never guess.** See ## Commit — every logical unit you can
-   confidently attribute (this session's work, pre-existing uncommitted leftovers, and the handoff's
-   own doc edits) gets committed; anything ambiguous is left alone and reported instead. Never push.
-4. **Do not implement.** If step 2 surfaces a defect, record it — fixing it starts a new session's
-   work and leaves the handoff describing a state that no longer exists.
-5. **Flag, don't brief — but only where a decision exists.** A decision-class entry leaves as one
-   line naming the choice; generating options, a cross-lens read, or a recommendation here is
-   `/iyu:resume`'s job, not this skill's. An **empty** section is a complete one: if nothing left
-   needs the human, "None" is the finding, not a slot to fill. And if you can already see the answer
-   *and* it is reversible, it belongs in "Decided this session", not here.
-6. **One root per handoff.** In an umbrella repo, several submodules touched means several handoffs,
-   each in its own root.
-7. **Model-invoked runs announce first.** When this skill starts without an explicit user invocation
-   (`/iyu:handoff`) — including when `/iyu:run-cycle` invokes it at the end of a run — say in one line
-   that a handoff is running and why, *before* touching any file —
-   the rewrite is reversible, but a silent one still surprises whoever is reading the conversation.
-8. **Point, don't brief, when `## Next` is empty.** Scope the goal-gap review as next and name
-   `/iyu:backlog-discover`; do not produce
-   options, a cross-lens read, or a recommendation — see step 4. That stays `resume`'s job.

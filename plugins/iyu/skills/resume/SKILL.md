@@ -24,6 +24,43 @@ criteria instead of decisions — is in
 `$ARGUMENTS`, when given, narrows what to confirm (a submodule, "just the decisions"). Without it,
 cover the whole continuity root.
 
+## Rules
+
+1. **`HANDOFF.md` is the only file this skill writes** — plus the project's decision ledger, when
+   its instructions define one, for the decisions step 4 made. It never migrates `ROADMAP.md` →
+   `HISTORY.md`, never touches `ROADMAP.md`, `CLAUDE.md`, or `AGENTS.md`, and never runs
+   `/iyu:handoff`'s hygiene pass. Inside `HANDOFF.md` it writes exactly four things (step 5):
+   `## Decided this session` entries, `## Next` (a decided reorder, any criterion-persistence
+   item, and the runnable steps step 4 moved out of Waiting on you), `## Waiting on you` (what step 4 left there), and `## Watching` (Last seen / Next check after the
+   due checks, and promotions out of it). Phase-level order in `ROADMAP.md` stays
+   `/iyu:handoff`'s to apply.
+2. **Ground options and proposals in what was actually read or run.** A step-3 reorder or
+   prerequisite needs a stated reason grounded in step 2's read, not a hunch. An unknown that
+   *separates the leading options* is **settled by step 4's grounding pass**, not reported as
+   unknown. Only an unknown that survives that bounded pass stays "unknown", reported together with
+   what was searched.
+3. **Decisions don't wait; gated acts do.** A recommendation is decided and recorded `provisional`
+   without waiting for a reply. An act the central policy gates on a human (push, publish/release,
+   GitHub issue registration, major-version bump) or that is irreversible outside the repo never runs
+   on silence — silence is not consent for an *act*.
+4. **The owner is asked for resources and criteria, never for a pick.** Waiting on you holds
+   resource-blocked entries (including owner-gated acts) and criterion requests only. "A or B?" is
+   the one shape a decision may not reach the owner in.
+5. **An override is a signal about the criteria.** When the owner picks against the
+   recommendation, ask whether the criterion behind it should be revised — do not just record the
+   pick.
+6. **"None" is a complete outcome.** Nothing flagged and no step-3 proposal → say so; it is the good
+   result, not a gap to fill.
+7. **Never starts the work itself.** Step 6 ends the skill at a settled scope — implementation begins
+   only on a separate explicit instruction or `/iyu:run-cycle`. Reading, running a cheap command, or
+   searching to ground a decision is not starting the work.
+8. **Model-invoked runs announce first.** Same as `/iyu:handoff` rule 7 — say in one line that a
+   resume is running and why, before touching any file.
+9. **Synthesis is judgment over known work, not discovery of new work.** Step 3 and step 4's
+   grounding pass operate on what is already on the table — the boundary is what the work is aimed
+   at, not whether reading or searching happens. Scoping work nobody has identified yet stays
+   `/iyu:backlog-discover`'s job; a roadmap with no startable phase gets that skill *named*, never invoked.
+
 ## Process
 
 ### 1. Resolve the continuity root
@@ -272,40 +309,3 @@ shapes, guards and a worked example: [references/briefing-format.md](${CLAUDE_SK
 Then stop. Starting the work is a separate, explicit act: the human instructs it directly (a reply ending
 "start" counts), or `/iyu:run-cycle` is invoked. A settled scope is not that instruction. If the owner
 answers with feedback instead, handle it per step 5's feedback rules, then stop again.
-
-## Rules
-
-1. **`HANDOFF.md` is the only file this skill writes** — plus the project's decision ledger, when
-   its instructions define one, for the decisions step 4 made. It never migrates `ROADMAP.md` →
-   `HISTORY.md`, never touches `ROADMAP.md`, `CLAUDE.md`, or `AGENTS.md`, and never runs
-   `/iyu:handoff`'s hygiene pass. Inside `HANDOFF.md` it writes exactly four things (step 5):
-   `## Decided this session` entries, `## Next` (a decided reorder, any criterion-persistence
-   item, and the runnable steps step 4 moved out of Waiting on you), `## Waiting on you` (what step 4 left there), and `## Watching` (Last seen / Next check after the
-   due checks, and promotions out of it). Phase-level order in `ROADMAP.md` stays
-   `/iyu:handoff`'s to apply.
-2. **Ground options and proposals in what was actually read or run.** A step-3 reorder or
-   prerequisite needs a stated reason grounded in step 2's read, not a hunch. An unknown that
-   *separates the leading options* is **settled by step 4's grounding pass**, not reported as
-   unknown. Only an unknown that survives that bounded pass stays "unknown", reported together with
-   what was searched.
-3. **Decisions don't wait; gated acts do.** A recommendation is decided and recorded `provisional`
-   without waiting for a reply. An act the central policy gates on a human (push, publish/release,
-   GitHub issue registration, major-version bump) or that is irreversible outside the repo never runs
-   on silence — silence is not consent for an *act*.
-4. **The owner is asked for resources and criteria, never for a pick.** Waiting on you holds
-   resource-blocked entries (including owner-gated acts) and criterion requests only. "A or B?" is
-   the one shape a decision may not reach the owner in.
-5. **An override is a signal about the criteria.** When the owner picks against the
-   recommendation, ask whether the criterion behind it should be revised — do not just record the
-   pick.
-6. **"None" is a complete outcome.** Nothing flagged and no step-3 proposal → say so; it is the good
-   result, not a gap to fill.
-7. **Never starts the work itself.** Step 6 ends the skill at a settled scope — implementation begins
-   only on a separate explicit instruction or `/iyu:run-cycle`. Reading, running a cheap command, or
-   searching to ground a decision is not starting the work.
-8. **Model-invoked runs announce first.** Same as `/iyu:handoff` rule 7 — say in one line that a
-   resume is running and why, before touching any file.
-9. **Synthesis is judgment over known work, not discovery of new work.** Step 3 and step 4's
-   grounding pass operate on what is already on the table — the boundary is what the work is aimed
-   at, not whether reading or searching happens. Scoping work nobody has identified yet stays
-   `/iyu:backlog-discover`'s job; a roadmap with no startable phase gets that skill *named*, never invoked.

@@ -78,6 +78,66 @@ cold start from touching every lane at once. P0 reads the file, P1 runs the due-
 P8 writes it back — each of those steps names what it needs, and this reference carries the exact
 rule. **Read it before reading or writing `state.json`**; do not reconstruct the schema from memory.
 
+## Execution rules
+
+1. **Adopt only what is grounded and in role; propose everything else.** P9 writes to
+   `ROADMAP.md` only an item whose evidence is an observation of this project, that the derivation
+   gate classes autonomous-eligible, and that P6 placed in 지금 — the same bar `run-cycle` applies
+   to work it derives itself, so discovery cannot widen the project where a cycle could not.
+   Outward-looking and speculative findings are never adopted, however well argued. Every adoption
+   is provisional and reported with how to reverse it.
+2. **No invention — but active use is grounding, not invention.** A skipped activity's
+   reason is always recorded in the proposal's "스킵된 활동" section — never backfilled with
+   a guess. Actively *driving* the product and reporting what you observed is the opposite
+   of invention: it manufactures real signal. The discriminator is **run-evidence** — any
+   dogfooding finding must carry the commands run, the behavior/output observed, and the
+   steps walked. A finding with no reproducible trace is a guess and is dropped, not
+   filed. Narrating friction on a surface you could not actually drive (e.g. a GUI with no
+   automation available) is the forbidden invention — skip-with-reason instead.
+3. **Route findings by kind.** A concrete bug/defect surfaced incidentally during
+   discovery — including a broken flow, a bad error message, or a UI glitch caught while
+   dogfooding — is filed through the existing global `<root>/issues/ISSUE-*.md`
+   convention, not folded into the discovery proposal. Only **systemic gaps, UX-direction
+   shifts, and vision-shortfalls** (phase-level, not a single fixable defect) become
+   proposal items.
+4. **Breaking is not major — and never framed as one.** Read the version stage from the
+   project's manifest. Before 1.0, a breaking item is an ordinary minor-scale change: rank
+   and stage it like any other. At 1.0+, an item that changes a published contract is
+   marked `Discussion 필요` as a version decision, with a non-breaking decomposition
+   offered alongside where one exists — never phrased as an implied major bump.
+5. **Thin layer over telemetry.** This skill never re-implements `telemetry-az`'s
+   Azure/KQL machinery; it only reads that skill's own output files.
+6. **Cadence over guessing.** Whether an activity runs this invocation is decided by
+   `state.json`, not by re-deriving "does this feel due" from scratch each time — the
+   state file is the durable memory, matching `telemetry-az`'s `.last-run.json` pattern.
+7. **Judgment is grounded too.** Rule 2's no-invention discipline applies to P6 exactly as
+   it applies to discovery: every score cites the signal that justifies it, an unobserved
+   diagnosis axis says "미관측" rather than guessing, and an item resting on a thought
+   experiment alone (증거 강도 1–2) cannot be placed in 지금 — the response is to schedule
+   the work that would produce evidence, not to promote the hunch. Ranking without cited
+   grounds is invention wearing a number.
+8. **Both inquiry axes, always.** `SW기술` and `도메인전문` are co-equal lanes, not a main
+   one and a footnote. Domain-axis activities (`research-scan`'s domain half,
+   `domain-practice`, `benchmarking`'s domain-modeling row) are attempted and reported —
+   including their skip reasons — every run they are due. A proposal that is entirely
+   `SW기술` must be able to say what the domain axis was asked and why it came up empty;
+   "we only looked at the implementation" is the failure this rule names.
+9. **Nothing gets re-litigated from scratch.** A technology or method surfaced by
+   `web-trend`, `research-scan`, or `domain-practice` is a *candidate*, never a decision: it
+   reaches the proposal only through `appropriate-tech`'s verdict, and a `기각`/`보류` verdict
+   is recorded, not dropped. The same discipline applies to **every** item, not just
+   technology candidates — a gap already carried by a recent proposal keeps its original id
+   and gains new evidence (P2.5 + P4), rather than reappearing as a fresh near-duplicate.
+   The record is the point: it is what lets repeated observation *accumulate* into a stronger
+   case instead of resetting each run.
+10. **Inspect what you already own.** Discovery is not only about what to build next; an
+   owner is also answerable for what is already there. `stewardship-check` runs on a short
+   cadence and is lane ① of the deepen ladder because outdated dependencies, drifted config,
+   broken quickstarts, and orphaned files are *findings about the product's present*, and
+   they degrade whether or not anyone is looking. Inspect by running the checks, not by
+   reasoning about what they would probably say — the run-evidence bar in rule 2 applies here
+   in full.
+
 ## Process
 
 ### P0: Clock, then state
@@ -444,63 +504,3 @@ and every `Discussion 필요` item.
 If a proposal carries a `dormant-strand-review` verdict of `폐기`, it takes effect only when the
 human accepts it and the `STRANDS.md` `## 중단됨` entry is removed by hand in that follow-up turn —
 retiring a strand is never adopted automatically (see `continuity-docs.md` §3).
-
-## Execution rules
-
-1. **Adopt only what is grounded and in role; propose everything else.** P9 writes to
-   `ROADMAP.md` only an item whose evidence is an observation of this project, that the derivation
-   gate classes autonomous-eligible, and that P6 placed in 지금 — the same bar `run-cycle` applies
-   to work it derives itself, so discovery cannot widen the project where a cycle could not.
-   Outward-looking and speculative findings are never adopted, however well argued. Every adoption
-   is provisional and reported with how to reverse it.
-2. **No invention — but active use is grounding, not invention.** A skipped activity's
-   reason is always recorded in the proposal's "스킵된 활동" section — never backfilled with
-   a guess. Actively *driving* the product and reporting what you observed is the opposite
-   of invention: it manufactures real signal. The discriminator is **run-evidence** — any
-   dogfooding finding must carry the commands run, the behavior/output observed, and the
-   steps walked. A finding with no reproducible trace is a guess and is dropped, not
-   filed. Narrating friction on a surface you could not actually drive (e.g. a GUI with no
-   automation available) is the forbidden invention — skip-with-reason instead.
-3. **Route findings by kind.** A concrete bug/defect surfaced incidentally during
-   discovery — including a broken flow, a bad error message, or a UI glitch caught while
-   dogfooding — is filed through the existing global `<root>/issues/ISSUE-*.md`
-   convention, not folded into the discovery proposal. Only **systemic gaps, UX-direction
-   shifts, and vision-shortfalls** (phase-level, not a single fixable defect) become
-   proposal items.
-4. **Breaking is not major — and never framed as one.** Read the version stage from the
-   project's manifest. Before 1.0, a breaking item is an ordinary minor-scale change: rank
-   and stage it like any other. At 1.0+, an item that changes a published contract is
-   marked `Discussion 필요` as a version decision, with a non-breaking decomposition
-   offered alongside where one exists — never phrased as an implied major bump.
-5. **Thin layer over telemetry.** This skill never re-implements `telemetry-az`'s
-   Azure/KQL machinery; it only reads that skill's own output files.
-6. **Cadence over guessing.** Whether an activity runs this invocation is decided by
-   `state.json`, not by re-deriving "does this feel due" from scratch each time — the
-   state file is the durable memory, matching `telemetry-az`'s `.last-run.json` pattern.
-7. **Judgment is grounded too.** Rule 2's no-invention discipline applies to P6 exactly as
-   it applies to discovery: every score cites the signal that justifies it, an unobserved
-   diagnosis axis says "미관측" rather than guessing, and an item resting on a thought
-   experiment alone (증거 강도 1–2) cannot be placed in 지금 — the response is to schedule
-   the work that would produce evidence, not to promote the hunch. Ranking without cited
-   grounds is invention wearing a number.
-8. **Both inquiry axes, always.** `SW기술` and `도메인전문` are co-equal lanes, not a main
-   one and a footnote. Domain-axis activities (`research-scan`'s domain half,
-   `domain-practice`, `benchmarking`'s domain-modeling row) are attempted and reported —
-   including their skip reasons — every run they are due. A proposal that is entirely
-   `SW기술` must be able to say what the domain axis was asked and why it came up empty;
-   "we only looked at the implementation" is the failure this rule names.
-9. **Nothing gets re-litigated from scratch.** A technology or method surfaced by
-   `web-trend`, `research-scan`, or `domain-practice` is a *candidate*, never a decision: it
-   reaches the proposal only through `appropriate-tech`'s verdict, and a `기각`/`보류` verdict
-   is recorded, not dropped. The same discipline applies to **every** item, not just
-   technology candidates — a gap already carried by a recent proposal keeps its original id
-   and gains new evidence (P2.5 + P4), rather than reappearing as a fresh near-duplicate.
-   The record is the point: it is what lets repeated observation *accumulate* into a stronger
-   case instead of resetting each run.
-10. **Inspect what you already own.** Discovery is not only about what to build next; an
-   owner is also answerable for what is already there. `stewardship-check` runs on a short
-   cadence and is lane ① of the deepen ladder because outdated dependencies, drifted config,
-   broken quickstarts, and orphaned files are *findings about the product's present*, and
-   they degrade whether or not anyone is looking. Inspect by running the checks, not by
-   reasoning about what they would probably say — the run-evidence bar in rule 2 applies here
-   in full.
