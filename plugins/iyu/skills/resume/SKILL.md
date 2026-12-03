@@ -134,7 +134,9 @@ issue draft, a roadmap edit, a release or external-communication step. The prese
 carries the real payload to step 4 — that's where it's read to spot owner-gated acts, which live in
 the non-code bucket — so a bucket with nothing in it just reads "None" rather than being dropped.
 
-**`## Next` empty, or every item in it blocked → scan `ROADMAP.md` first.** Each startable phase
+**`## Next` empty, or every item in it blocked → scan `ROADMAP.md` first** (a project with a
+`Backlog source:` line and no roadmap file: that source,
+[continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md)). Each startable phase
 there (classified per [continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md) —
 order is not a gate; a direction-only phase is startable as decomposition) is a staleness flag on
 `## Next` and goes to step 4 as a reorder or prerequisite insertion.

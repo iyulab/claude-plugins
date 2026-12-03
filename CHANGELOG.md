@@ -10,6 +10,10 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+### Added
+
+- **A project may keep no `ROADMAP.md`.** A `Backlog source:` line at the head of `HANDOFF.md` names where work comes from (a tracker, a queue, the owner). With it, no skill creates the file or reports it missing; they read the declared source, and an unreadable source is reported as unread rather than treated as an empty backlog.
+
 ### Changed
 
 - **The shared continuity contract is read one section at a time.** `_shared/continuity-docs.md` was one 34KB file that every skill loaded to use a part of. It is now a short index over `_shared/continuity/` — one file per section — and each skill link that names a section points straight at that file. Section numbers are unchanged.

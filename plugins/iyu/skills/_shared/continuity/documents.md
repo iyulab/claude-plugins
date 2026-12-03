@@ -29,6 +29,16 @@ two answers and no way to tell which is current.
 | Open and interrupted strands | `STRANDS.md` | — |
 | Completed work, released versions | `HISTORY.md` — or, for versions, the project's own release record (`CHANGELOG.md`, tags) when it keeps one | linked, never re-listed |
 
+**A project without a roadmap file.** Some repositories take their work from outside — an issue
+tracker, a shared queue, the owner's instructions — and keep no `ROADMAP.md`. Such a project says so
+with one line at the head of `HANDOFF.md`: `Backlog source: <where work comes from, and how to read it>`.
+While that line is there and `ROADMAP.md` is not, no skill of this plugin creates the file or reports
+it as missing; wherever one says to read or scan `ROADMAP.md`, it reads the declared source instead,
+read-only and in the way the line describes, and takes phase order from whatever that source records.
+`## Next`, `HISTORY.md` and the goal-gap review work as before. A source that cannot be read in this
+session is reported as unread — it is never treated as empty, so it never supports a claim that the
+work has run out.
+
 **`STRANDS.md` and `HISTORY.md` are the two continuity docs with no other structural size ceiling.**
 `HANDOFF.md` is rewritten current+next every time and `ROADMAP.md` only holds what remains — both
 self-bound. `STRANDS.md`'s `## 중단됨` entries persist until a human retires them, and `HISTORY.md`

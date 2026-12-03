@@ -12,8 +12,8 @@ prose), match it in place rather than switching mid-document, even if it differs
 language — a document should not fragment into two languages across one hygiene pass.
 
 **Exception — literal machine-matched tokens stay in English, unmodified, regardless of session
-language:** `HUMAN-NEEDED:`, `BLOCKED-ITEM:`, `FRONTIER-OPEN:`, `FRONTIER-EXHAUSTED:`, and decision
-IDs (`HD-01`, `D-03`). The Stop hook and cross-run references match these as literal strings; the
+language:** `HUMAN-NEEDED:`, `BLOCKED-ITEM:`, `FRONTIER-OPEN:`, `FRONTIER-EXHAUSTED:`, `Backlog source:`,
+and decision IDs (`HD-01`, `D-03`). The Stop hook and cross-run references match these as literal strings; the
 label after the colon, and the rest of the entry, still follows the sentence above. The same holds
 for what the structural-check script matches (§7): `HANDOFF.md`'s `## In flight`, `## Next` and
 `## Waiting on you` headings (a translation may follow in parentheses or after them) and the
