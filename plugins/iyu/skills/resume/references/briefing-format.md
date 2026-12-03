@@ -23,7 +23,7 @@ for every row what a yes opens.
 
 Always this order. A section with nothing in it is one line ("None"), never dropped, never padded.
 Write the labels in the session's language
-([continuity-docs.md §5](../../_shared/continuity-docs.md#5-output-language)); the letters stay.
+([continuity-docs.md §5](../../_shared/continuity/language.md)); the letters stay.
 
 | Block | Holds | Owner's part |
 |---|---|---|

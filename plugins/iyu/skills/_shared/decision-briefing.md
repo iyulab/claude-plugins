@@ -157,5 +157,5 @@ applied to a decision rather than a blocker); `resume` is where the full four-pa
 grounded fresh in whatever is true when someone is actually about to act on it.
 
 **Write the briefing in the session's language**, per
-**[continuity-docs.md §5](./continuity-docs.md#5-output-language)** — the four-part shape is the
+**[continuity-docs.md §5](./continuity/language.md)** — the four-part shape is the
 contract, not the English wording of these examples. Decision IDs (`HD-01`) stay literal.

@@ -12,7 +12,7 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ### Added
 
-- **A project may keep no `ROADMAP.md`.** A `Backlog source:` line at the head of `HANDOFF.md` names where work comes from (a tracker, a queue, the owner). With it, no skill creates the file or reports it missing; they read the declared source, and an unreadable source is reported as unread rather than treated as an empty backlog.
+- **A project may keep no `ROADMAP.md`.** A `Backlog source:` line at the head of `HANDOFF.md` names where work comes from (a tracker, a queue, the owner). With it, no skill creates the file or reports it missing; they read the declared source, and an unreadable source is reported as unread rather than treated as an empty backlog. This is a rule the skills follow: the run-cycle stop hook's exhaustion audit still reads only `ROADMAP.md` and the handoff's `## Next`, so it does not yet check that a declared source was read.
 
 ### Changed
 
