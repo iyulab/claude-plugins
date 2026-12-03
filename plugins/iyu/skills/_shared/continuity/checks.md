@@ -30,7 +30,7 @@ one fails.
 
 | Code | Check |
 |---|---|
-| `L01` | Character budgets: an item or entry 1,200 · a `STRANDS.md` entry 800 · the `Updated` line 300 · `ROADMAP.md` 60,000 · `HANDOFF.md` 30,000 · `STRANDS.md` 12,000 |
+| `L01` | Character budgets: an item or entry 1,200 · a `STRANDS.md` entry 800 · the `Updated` line 300 · `ROADMAP.md` 60,000 · `HANDOFF.md` 20,000 · `STRANDS.md` 12,000 |
 | `L06` | A document restates a fact whose home (§2) is another document, and the two differ. Telling a restatement from a citation takes reading, so the script always reports this one `UNCHECKED` and the pass judges it |
 | `L08` | A `## Waiting on you` entry registered more than 14 days ago — the gate is going stale; say so where the owner reads it first |
 | `L11` | A `## 진행 중` entry whose newer of `최근` and `확인` is more than 14 days before today — a strand nothing advanced and nobody confirmed; step 4 f settles it. A `handoff` that ran step 4 f leaves none |

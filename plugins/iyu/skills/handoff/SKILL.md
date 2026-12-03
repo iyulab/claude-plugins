@@ -137,7 +137,8 @@ past its live window; `## 진행 중`/`## 중단됨` are never archived), keep t
 then run the structural checks (continuity-docs.md §7) on the result by running the script:
 `sh "${CLAUDE_SKILL_DIR}/../_shared/scripts/docs-lint.sh" <root>`. Run it again after steps 5–6
 have written their part, before ## Commit: an error-class failure (`FAIL`, exit 1) is fixed, never
-committed. Its `WARN` and `UNCHECKED` lines, and any failure the rules forbid repairing, go in
+committed. An `L01` warning on `HANDOFF.md` itself is acted on before closing — roll it
+(§3 step 6). Its other `WARN` and `UNCHECKED` lines, and any failure the rules forbid repairing, go in
 `## State of play`.
 
 This is the step that makes the skill worth running repeatedly. The docs converge toward

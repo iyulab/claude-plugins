@@ -1,0 +1,14 @@
+{
+  "why": "a HANDOFF.md over 20,000 characters is a warning even when every item is short: it is read whole at the start of each session",
+  "exit": 0,
+  "verdicts": {
+    "L01": "WARN"
+  },
+  "contains": [
+    "HANDOFF.md",
+    "characters (budget 20,000)"
+  ],
+  "notContains": [
+    "item of"
+  ]
+}

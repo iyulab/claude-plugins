@@ -192,7 +192,7 @@ function start_file(f) {
 
 function end_file() {
     flush_block()
-    budget = (T == "ROADMAP") ? 60000 : (T == "HANDOFF") ? 30000 : (T == "STRANDS") ? 12000 : 0
+    budget = (T == "ROADMAP") ? 60000 : (T == "HANDOFF") ? 20000 : (T == "STRANDS") ? 12000 : 0
     if (budget && chars > budget) fnd("L01", F, fmt(chars) " characters (budget " fmt(budget) ")")
     if (!linkonly) chk("L01", F)
     chk("L07", F)

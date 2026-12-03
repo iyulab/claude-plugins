@@ -85,6 +85,10 @@ Apply whenever continuity docs are written — every `run-cycle` STEP 5, every `
 6. **Size signal** — a continuity doc or entry over its §7 `L01` budget *after* migration means
    detail is living at the wrong layer: split phase detail into `<root>/plans/` and leave links.
    Budgets are in characters, not lines — a single line can carry thousands of characters.
+   **`HANDOFF.md` over its document budget is rolled in this pass, not only reported** — every session
+   opens by reading it whole. Move the longest explanations out, largest first, to a file under
+   `<root>/plans/` (or the ledger or `HISTORY.md`, when that is their home), leaving each entry its
+   line, the fields §7 requires of it and a link, until the file is within budget or only that is left.
 7. **Run the structural checks** (§7) on the docs as this pass leaves them — run the script,
    `sh <this directory>/../scripts/docs-lint.sh <root> [file...]` — and fix what fails. Moving content
    between files is what breaks relative links (a section moved to `plans/` keeps links written for
