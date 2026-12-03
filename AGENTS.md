@@ -114,7 +114,8 @@ The four canonical philosophy dimensions live only in
 **Invariants — easy to break while editing a skill, expensive to notice later:**
 
 1. **The Stop hook is the only enforcement surface, and it matches literal tokens.**
-   `HUMAN-NEEDED:` · `FRONTIER-OPEN:` · `FRONTIER-EXHAUSTED:` (with its `goal-gap:` note) and the header lines `Budget:` ·
+   `HUMAN-NEEDED:` · `FRONTIER-OPEN:` · `FRONTIER-EXHAUSTED:` (with its `goal-gap:` note, and its
+   `backlog-source:` note when the handoff declares `Backlog source:` and there is no roadmap) and the header lines `Budget:` ·
    `Start:` · `Status:` · `Run: cycles a–b` are strings the hook parses. Rewording one silently
    disables the check it gates. The hook has no session context — anything it needs must be written
    into a header. On the exhaustion path it hands `FRONTIER-EXHAUSTED:` to a separate read-only

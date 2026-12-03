@@ -100,6 +100,11 @@ once per run, as a cycle of its own, when STEP 5 first comes up dry: `FRONTIER-O
 [run-level-procedures.md](${CLAUDE_SKILL_DIR}/references/run-level-procedures.md). `goal-gap:` names
 that cycle; the Stop hook sends back a claim without it.
 
+**With a declared `Backlog source:` and no `ROADMAP.md`**
+([continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md)), the second line also
+carries `| backlog-source: read — <what the source returned in this run>`. The Stop hook sends back a
+claim without it. A source that cannot be read is not an empty one: that run ends on `HUMAN-NEEDED:`.
+
 Plus, when they apply: `HUMAN-NEEDED: <reason>` at the start of a line (run-fatal only — ends the
 run) and `BLOCKED-ITEM: <scope> — <reason + what was tried + what would unblock it>` (parks one scope,
 never ends the run; it is read from the Blocked-on-Human ledger when an early stop is audited).

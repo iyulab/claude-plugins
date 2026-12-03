@@ -37,7 +37,8 @@ it as missing; wherever one says to read or scan `ROADMAP.md`, it reads the decl
 read-only and in the way the line describes, and takes phase order from whatever that source records.
 `## Next`, `HISTORY.md` and the goal-gap review work as before. A source that cannot be read in this
 session is reported as unread — it is never treated as empty, so it never supports a claim that the
-work has run out.
+work has run out. A `run-cycle` that claims exhaustion
+records the read on its token line as `backlog-source: read — <what it returned>`.
 
 **`STRANDS.md` and `HISTORY.md` are the two continuity docs with no other structural size ceiling.**
 `HANDOFF.md` is rewritten current+next every time and `ROADMAP.md` only holds what remains — both

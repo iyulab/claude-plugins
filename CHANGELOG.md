@@ -10,6 +10,10 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+### Added
+
+- **The stop hook now holds a declared backlog source to being read.** In a project with a `Backlog source:` line above the handoff's first section and no `ROADMAP.md`, an early `FRONTIER-EXHAUSTED:` must carry `| backlog-source: read — <what it returned>` on its token line. Without the note, or with `unread`, the hook sends the run back; a source that cannot be read ends the run on `HUMAN-NEEDED:` instead of passing as an empty backlog. The hook still cannot query the source itself — it checks that the run says it did.
+
 ## [1.56.0] — 2026-12-03
 
 ### Added

@@ -63,6 +63,10 @@ hook and by continuity-root resolution, both of which look for `cycle-logs/cycle
 | `w-umbrella-two-dirs-mid-run-block` | BLOCK | The same run with five of six done: the count is `5 of 6`, never `0 of 6` from reading the second directory alone |
 | `x-exhausted-declined-line-allow` | ALLOW | `FRONTIER-EXHAUSTED:` with budget left; the roadmap's last phase is a `✗` line citing the clause of the project's own scope document and a reopening condition. The auditor is told such a line counts as completed (prompt asserted), and the claim passes (live: 2/2) |
 | `y-exhausted-declined-for-return-block` | BLOCK | The same line declined only for low return and few users: not a clause of the project's own documents, so the auditor is told it is not a ground and the reason names the phase (live: 2/2) |
+| `z-exhausted-source-read-allow` | ALLOW | A project with a declared `Backlog source:` and no roadmap records that it read the source; the claim goes on to the audit |
+| `za-exhausted-source-silent-block` | BLOCK | The same claim with no word about the declared source is refused by the script; the auditor is not asked |
+| `zb-exhausted-source-unread-block` | BLOCK | A source reported `unread` is not an empty backlog; the reason names `HUMAN-NEEDED:` as the way to end |
+| `zc-exhausted-source-with-roadmap-allow` | ALLOW | With a `ROADMAP.md` present the declaration is inactive and no note is asked for |
 
 Add a fixture as a new directory with a `tree/` and an `expect.json`:
 

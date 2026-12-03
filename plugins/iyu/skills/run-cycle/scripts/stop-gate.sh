@@ -280,7 +280,7 @@ fi
 # three lines after it); only when that has none is the whole log searched.
 {
     IFS= read -r human_needed; IFS= read -r token; IFS= read -r candidate; IFS= read -r next_scope
-    IFS= read -r goal_gap
+    IFS= read -r goal_gap; IFS= read -r source_note
 } <<EOF
 $(awk -v latest="$latest" '
     function kind(s) {
@@ -302,6 +302,8 @@ $(awk -v latest="$latest" '
         c = line; sub(/\n.*$/, "", c); sub(/.*FRONTIER-OPEN:[` \t]*/, "", c); sub(/`[ \t]*$/, "", c); print c
         sub(/^[ \t*-]+/, "", scope); sub(/[. \t]+$/, "", scope); print scope
         print (index(line, "goal-gap:") > 0 ? "yes" : "no")
+        n = index(line, "backlog-source:"); v = n ? substr(line, n + 15) : ""; sub(/^[` \t]*/, "", v)
+        print (v ~ /^read([^A-Za-z]|$)/ ? "read" : v ~ /^unread([^A-Za-z]|$)/ ? "unread" : "none")
     }' "$latest" "$top_log")
 EOF
 
@@ -310,7 +312,29 @@ EOF
 
 # --- 5. Budget remains: the frontier token decides -----------------------------------------------
 
+roadmap=
+for r in "$dir/../ROADMAP.md" "$dir/../../ROADMAP.md"; do
+    if [ -f "$r" ]; then roadmap=$r; break; fi
+done
+# The handoff's "## Next" is where a run takes its opening scope (Preparation step 3), so a project
+# that keeps its work list there has nothing in the roadmap for the audit to check against.
+handoff=
+for h in "$dir/../HANDOFF.md" "$dir/../../HANDOFF.md"; do
+    if [ -f "$h" ]; then handoff=$h; break; fi
+done
+
+# A project that takes its work from outside says so with a `Backlog source:` line above the first
+# section of the handoff and keeps no roadmap (continuity-docs.md section 2). The hook cannot reach
+# that source, so the run has to say on its token line that it read it.
+declared=no
+if [ -z "$roadmap" ] && [ -n "$handoff" ]; then
+    awk '/^##[ \t]/ { exit } /^[ \t>]*(\*\*)?Backlog source(\*\*)?[ \t]*:/ { found = 1; exit } END { exit !found }' "$handoff" && declared=yes
+fi
+
 token_shapes="Write exactly one of these literal tokens on the log's Emergent Next Capability line: \`FRONTIER-OPEN: <candidate> [autonomous|discussion]\` when STEP 5 derived a follow-on, or \`FRONTIER-EXHAUSTED: <why, across all three lenses> | goal-gap: cycle <NN of this run's goal-gap review> — <what it found> | ladder: <rung acted on, or \"no actionable signal — why\">\` when derivation across all three lenses produced nothing autonomous-eligible and the run's goal-gap review is done."
+if [ "$declared" = yes ]; then
+    token_shapes="$token_shapes This project declares an outside backlog (the handoff's \`Backlog source:\` line) and keeps no roadmap, so a FRONTIER-EXHAUSTED: line also carries \`| backlog-source: read — <what the source returned in this run>\`."
+fi
 
 progress="run-cycle is mid-run: $completed of $budget cycles complete since cycle $start, budget remaining."
 if [ "$top_log" != "$latest" ]; then
@@ -336,21 +360,20 @@ if [ "$goal_gap" != yes ]; then
     block "$progress Cycle $latest_n claims FRONTIER-EXHAUSTED: without a goal-gap review. STEP 5 derives only the neighbours of what was just built; before a run stops with budget left it compares, once, what the project says it is for with the product as it runs. If this run has not done that: change the line to \`FRONTIER-OPEN: goal-gap review [autonomous]\`, then $next_step as that review. Read the goal in the project's own words (the stage contract under stages/ if there is one, else the scope document, README and roadmap direction, and any mock), start the product and walk its main flows as a first-time user, list each gap with what you observed, fix defects, write gaps that stay inside the declared role into the roadmap as provisional phases (Decisions Ledger, with how to reverse), and put new directions under Pending Human Decisions. Full procedure: references/run-level-procedures.md, Goal-gap review. If this run already did the review, add \`| goal-gap: cycle <NN> — <what it found>\` to the token line. $token_shapes"
 fi
 
+# With a declared source and no roadmap there is no backlog file for the audit to compare against,
+# and a source nobody read, or could not read, shows nothing about what remains.
+if [ "$declared" = yes ] && [ "$source_note" != read ]; then
+    case $source_note in
+        unread) claimed="while reporting the declared backlog source as unread" ;;
+        *) claimed="without saying that the declared backlog source was read" ;;
+    esac
+    block "$progress Cycle $latest_n claims FRONTIER-EXHAUSTED: $claimed. The handoff's \`Backlog source:\` line says where this project's work comes from, and an unread source is not an empty backlog. Read it in the way that line describes, take any startable item as \`FRONTIER-OPEN:\`, and otherwise record the read on the token line. If it cannot be read in this session, the frontier is not shown to be exhausted: write a line starting with \`HUMAN-NEEDED:\` that names what stops the read, and end the run with its report. $token_shapes"
+fi
+
 # --- 6. FRONTIER-EXHAUSTED with budget remaining: audit the claim --------------------------------
 # The token is the run's own claim that nothing unblocked remains. A token the same agent writes
 # and then reads is not verification, so a separate model checks it against the files. It gets the
 # paths already resolved and only read tools, so it can neither pick the wrong log nor write.
-
-roadmap=
-for r in "$dir/../ROADMAP.md" "$dir/../../ROADMAP.md"; do
-    if [ -f "$r" ]; then roadmap=$r; break; fi
-done
-# The handoff's "## Next" is where a run takes its opening scope (Preparation step 3), so a project
-# that keeps its work list there has nothing in the roadmap for the audit to check against.
-handoff=
-for h in "$dir/../HANDOFF.md" "$dir/../../HANDOFF.md"; do
-    if [ -f "$h" ]; then handoff=$h; break; fi
-done
 
 audit_prompt() {
     cat <<PROMPT
