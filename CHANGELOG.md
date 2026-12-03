@@ -10,6 +10,8 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+## [1.57.0] — 2026-12-04
+
 ### Changed
 
 - **`HANDOFF.md` has a smaller size budget, and the closing pass acts on it.** The `L01` document budget goes from 30,000 to 20,000 characters, since every session opens by reading the file whole. A handoff still over budget after migration now rolls its longest explanations into `plans/` (or their home document) instead of only listing the warning. The check stays warn-class. Handoffs between the two sizes will warn on their next close.
