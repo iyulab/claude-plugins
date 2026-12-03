@@ -12,6 +12,7 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ### Changed
 
+- **The shared continuity contract is read one section at a time.** `_shared/continuity-docs.md` was one 34KB file that every skill loaded to use a part of. It is now a short index over `_shared/continuity/` — one file per section — and each skill link that names a section points straight at that file. Section numbers are unchanged.
 - **The rules of the four largest skills now survive context compaction.** After auto-compaction only the first 5,000 tokens of an invoked skill are re-attached, and `resume`, `handoff`, `run-cycle` and `backlog-discover` kept their rule sections — what must not happen without a human, when to stop — at the end of the file, past that line. Each rule section now sits ahead of the process it governs. No rule text changed.
 
 ## [1.55.1] — 2026-12-02

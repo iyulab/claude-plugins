@@ -16,7 +16,7 @@ find out whether they can do it. Missions, the blind setter, field ownership and
 
 ### 1. Resolve and decide what to walk
 
-Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1).
+Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1).
 
 - **No `<root>/missions/missions.json`, or `--reset`** → set missions first (step 2).
 - **Otherwise** → walk: the ids in `$ARGUMENTS`; with `--all`, every `active` mission; with neither,
@@ -68,4 +68,4 @@ why, and the mission concerns. Name what the owner should look at — only the r
   numbers, routes — it does not reword a mission or reconsider a verdict.
 - **A walk is a heavy verification.** Walk only what step 1 selected; `--all` is for a stage boundary,
   a release, a changed purpose, or when asked.
-- Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §5.
+- Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/language.md) §5.

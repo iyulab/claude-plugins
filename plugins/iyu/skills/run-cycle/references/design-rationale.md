@@ -61,7 +61,7 @@ The distinction is not size. It is whether the project has already committed to 
 
 ## Why order is not a gate
 
-Defined in [continuity-docs.md §4](../../_shared/continuity-docs.md). The failure it closes takes
+Defined in [continuity-docs.md §4](../../_shared/continuity/next-scope.md). The failure it closes takes
 four small steps, each locally reasonable. The owner says «proceed in order». The first phases then
 all wait on people or outside parties. A later, independent phase is read as unable to start
 «because it comes later», so it is filed as a pending decision — which satisfies «done or parked»,

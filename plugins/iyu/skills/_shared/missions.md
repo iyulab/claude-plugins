@@ -51,7 +51,7 @@ missions it is judged against (§5).
 
 ## 3. Where it lives
 
-Under the continuity root ([continuity-docs.md](continuity-docs.md) §1):
+Under the continuity root ([continuity-docs.md](continuity/root.md) §1):
 
 | Artifact | Path | Written by |
 |---|---|---|

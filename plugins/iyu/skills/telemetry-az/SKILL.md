@@ -46,7 +46,7 @@ surface narrow, unlike `run-cycle`, which leaves Bash unscoped on purpose.
 ## File layout (consumer repo)
 
 Paths are relative to the repo's **docs root** (`<root>`). Resolve it per
-**[continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1** — the shared
+**[continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1** — the shared
 definition every skill in this plugin uses. In an umbrella repo, pick the candidate covering the
 package this run reports on (`targetPackage`). Write the report in the session's language, per §5.
 
@@ -354,7 +354,7 @@ Create an issue file **only** for findings at or above `config.thresholds.issueM
 
 Write `<root>/telemetry/report-YYYY-MM-DD.md` — or, when that file already exists, the next unused
 `report-YYYY-MM-DD-{k}.md` (k ≥ 2), never overwriting an earlier run's report
-([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1) — using
+([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1) — using
 [report-template.md](${CLAUDE_SKILL_DIR}/references/report-template.md). The report **leads with a Trend section**
 (both purposes, run-over-run) and then carries the full ledger:
 

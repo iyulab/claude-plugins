@@ -30,7 +30,7 @@ gap (no stop hook yet): [references/rationale.md](${CLAUDE_SKILL_DIR}/references
 
 ## Before the first round
 
-1. Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1); read
+1. Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1); read
    `<root>/stages/stages.json` in the current repository only (a contract elsewhere
    belongs to another product). With no contract, no `open` stage, or no owner sign-off recorded in
    `charter-notes.md`, stop and point to `/iyu:charter` — the goal is the owner's to set.
@@ -95,4 +95,4 @@ stage still lacks (link the evidence file), what was tried and why it did not ra
 invoke `/iyu:handoff`, which records the question under `## Waiting on you`, and end the run;
 `/iyu:resume` briefs it next session.
 
-Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §5.
+Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/language.md) §5.

@@ -100,7 +100,7 @@ copies of a rule become four rules the moment one is edited:
 
 | File | Defines | Read by |
 |---|---|---|
-| `continuity-docs.md` | root resolution · what belongs in each doc · one home per fact · hygiene pass · next-scope derivation · structural checks (`L01`–`L11`) | run-cycle, handoff, resume, backlog-discover, telemetry-az |
+| `continuity-docs.md` + `continuity/*.md` (index + one file per section; §numbers are stable) | root resolution · what belongs in each doc · one home per fact · hygiene pass · next-scope derivation · structural checks (`L01`–`L11`) | run-cycle, handoff, resume, backlog-discover, telemetry-az |
 | `stages.md` | the stage contract: what a stage is · `<root>/stages/` layout · `stages.json` fields · who may write which field · what "passed" means · the claims ledger · the seam · parking | charter, drive, accept, resume, handoff, backlog-discover, run-cycle (goal-gap review) |
 | `missions.md` | missions and walks: what a mission is (purpose, not script) · why the setter is blind and what purpose material it may see · `<root>/missions/` layout · `missions.json` fields · who may write which field · verdicts and finding types · where each finding goes · missions are not a stage pass condition · products without a screen · cost | walk |
 | `release-cadence.md` | three stages/three costs · the placement test (with a named receiver) · the frozen-batch gate, fixed before the work · cadence declaration incl. minimum interval · reorder-don't-explain · a run's release grant (permission, read once at run end) | run-cycle, handoff, ship |

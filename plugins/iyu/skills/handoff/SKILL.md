@@ -88,7 +88,7 @@ Without it, cover the whole session.
 
 ### 1. Resolve the continuity root
 
-Per [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1. Resolve before
+Per [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1. Resolve before
 reading or writing anything. In an umbrella repo, pick the root covering the code this session
 touched — and if the session touched several submodules, write one handoff per root rather than
 merging them into whichever was resolved first.
@@ -110,7 +110,7 @@ The conversation may already be compacted, and it is not the record. Read the ac
   `open` under `## Waiting on you` with the stage each one opens. Never copy scenario text into the
   handoff, and never edit the contract — it is not a continuity doc.
 - The project's external inbox, if it defines one
-  ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)) — an item that arrived
+  ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) — an item that arrived
   during the session belongs in the handoff even though nothing in git mentions it
 - The existing `## Decided this session` entries in `HANDOFF.md`, if `/iyu:resume` already recorded
   one earlier in this same session — carry these forward as **fact**, not something to re-derive; a
@@ -125,13 +125,13 @@ say so and name the command that would settle it.
 
 ### 3. Apply the hygiene pass
 
-Per [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §3, in full: migrate
+Per [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/hygiene.md) §3, in full: migrate
 every completed item out of `ROADMAP.md` (including pre-existing leftovers) into `HISTORY.md`
 (archiving overflow past its live window), rewrite `HANDOFF.md` to current + next only, **update**
 `STRANDS.md` (the same transition procedure `run-cycle` applies per cycle, applied here per this
 closing session — record the unit as `session-{YYYY-MM-DD}`, counted once per the rule in §3 step 4,
 so a second handoff the same day and a handoff at the end of a run add nothing), settle the entries under
-`## 진행 중` that nothing advanced for over 14 days ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §3 step 4 f: graduate, stop with a resume condition, or
+`## 진행 중` that nothing advanced for over 14 days ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/hygiene.md) §3 step 4 f: graduate, stop with a resume condition, or
 keep with a dated reason), then compress it (archiving overflow
 past its live window; `## 진행 중`/`## 중단됨` are never archived), keep the `> History:` link —
 then run the structural checks (continuity-docs.md §7) on the result by running the script:
@@ -148,7 +148,7 @@ migrates the phase to `HISTORY.md`.
 
 ### 4. Derive the next scope
 
-Per [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §4 — carry-forward
+Per [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md) §4 — carry-forward
 defects, then mid-session discoveries, then emergent scope across the user / developer / operator
 lenses, then the backlog. Tag each candidate **autonomous-eligible** or **discussion**. When the
 front of `ROADMAP.md` is blocked, `## Next` descends the order to the startable phases behind it

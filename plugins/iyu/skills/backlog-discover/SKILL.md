@@ -53,7 +53,7 @@ rather than only collects. Full rationale: [design-rationale.md](${CLAUDE_SKILL_
 ## File layout (consumer repo)
 
 Paths below are relative to the repo's **docs root** (`<root>`). Resolve it per
-**[continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1** — the shared
+**[continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1** — the shared
 definition every skill in this plugin uses. Resolve before reading or writing anything. Write the
 proposal document in the session's language, per **§5**.
 
@@ -168,7 +168,7 @@ elapsed check). Collect the due set — this is what P3 executes.
 
 **A direction-level phase comes before new phases.** If `ROADMAP.md` holds a not-started phase
 stated only as a direction (no tasks), the backlog is under-decomposed, not empty
-([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)): mark
+([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md)): mark
 `roadmap-decomposition` due, and P6 ranks its decomposition of that phase above new-phase items.
 
 **Thin/empty due-set is a deepen-signal, not a done-signal.** If cadence leaves few or no
@@ -313,7 +313,7 @@ never fabricate the missing signal (mindset "no invention").
 | `positioning-review` | (1) Write the current position from the project's own artifacts — 누구를 위한 것인가 / 무엇으로 선택받는가 / 무엇을 하지 않기로 했는가 (source: CLAUDE.md, README, declared non-goals). (2) Test that statement against evidence — the actual API surface, `benchmarking` output, `usage-analytics` if present. (3) Turn each mismatch into either a **position-recovery item** or a **position-adjustment proposal** (the latter is always `Discussion 필요`). Also flag feature additions that move the product toward parity at the cost of its stated differentiation |
 | `telemetry-observability` | **Read-only.** Read `<root>/telemetry/report-*.md` + `.last-run.json` if present (do not call `az` or reimplement KQL). Skip + note "telemetry-az not configured" if `<root>/telemetry/config.json` is absent |
 | `usage-analytics` | Same read-only reuse of `telemetry-az`'s purpose-2 (user analytics) report section |
-| `issue-community` | `Bash(gh issue list)` / `gh discussion list` (if `gh` is authenticated) + the project-defined external inbox, if any ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)) + scan `<root>/issues/**` for recurring themes. Skip + note "gh not authenticated" if it fails |
+| `issue-community` | `Bash(gh issue list)` / `gh discussion list` (if `gh` is authenticated) + the project-defined external inbox, if any ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) + scan `<root>/issues/**` for recurring themes. Skip + note "gh not authenticated" if it fails |
 | `dogfooding` | **Active live use, not passive re-mining.** (1) Pick a **fresh, vision-anchored scenario** — a representative end-to-end task derived from a promise/claim in CLAUDE.md/README, and not one already in `state.json.activities.dogfooding.scenariosRun` (rotate to a new path each run). (2) **Actually drive it** through the project's own runnable surface via `Bash`: a CLI's real commands, a throwaway consumer script for a library, HTTP calls for a service. Where UI-automation tooling happens to be available in the environment, extend the walk-through to the UI; otherwise drive the library/API layer beneath the GUI and **skip-with-reason** the pure-GUI surface (never narrate UI friction you could not observe). (3) Record observed 기능/UI/UX/앱플로우 friction with **run-evidence** (commands run, behavior/output seen, steps walked) — this evidence is what makes the finding grounded observation, not invention. (4) *Also* fold in DX friction previously recorded in cycle-log Carry-Forward / Structural Improvements sections (older logs: Structural Improvement Proposals). If nothing in the project is Bash-drivable at all, skip-with-reason. |
 | `stewardship-check` | **관리 점검 — the owner's walk-through of what they are responsible for.** Not a scan for future ideas: an inspection of what *already exists* and has quietly gone stale, broken, or inconsistent. Actually run the checks (`Bash`), do not read about them. Four sweeps, each skip-with-reason if N/A: **(a) 의존성 최신화** — `npm outdated` / `dotnet list package --outdated` / `pip list --outdated` / `cargo outdated` etc.; for each behind-package judge *upgradeable now* vs. *blocked by a breaking change* vs. *deprecated-or-EOL, needs replacement*, and check the runtime/SDK floor (declared `engines`, target framework, language version) against what is currently supported. **(b) 구성 점검** — build/CI/lint/format/test config, release pipeline, package metadata (license, repo URL, entry points, exports, published-file list), `.gitignore`, editor/tooling config: look for settings that no longer match reality, silently-disabled checks, and steps that would fail on a clean clone. **(c) 문서·링크 위생** — README/docs links, badges, version numbers, and quickstart commands verified against the current tree, not assumed. **(d) 저장소 위생** — orphan files, dead scripts, stale generated artifacts, config that references paths that no longer exist. Route by kind (rule 3): each concrete fixable defect → `<root>/issues/ISSUE-*.md`; only the systemic pattern behind them (e.g. "의존성 정책 부재", "릴리즈 파이프라인이 수동 단계에 의존") becomes a proposal item. Every finding carries the command run and its output — the same run-evidence bar as dogfooding |
 | `code-audit` | Grep/Glob static scan for TODO/FIXME/deprecated markers + the project's own lint tooling via `Bash`. **Dependency currency belongs to `stewardship-check`; CVE/vulnerability to `security-compliance`** — this lane is about the shape of the code the team wrote |
@@ -432,7 +432,7 @@ If discovery produced no items at all (all four deepen-ladder lanes came up empt
 
 Write `<root>/backlog-discovery/proposal-YYYY-MM-DD.md` — or, when that file already exists, the
 next unused `proposal-YYYY-MM-DD-{k}.md` (k ≥ 2), never overwriting an earlier run's proposal
-([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1) — using
+([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1) — using
 [proposal-template.md](${CLAUDE_SKILL_DIR}/references/proposal-template.md). The proposal is the
 **record of everything this run found and judged**, adopted or not — P9 adopts from it; nothing
 reaches `ROADMAP.md` without appearing here first. Fill each item's 반영 field and the 채택됨(잠정)
@@ -482,7 +482,7 @@ to a new market on the strength of a trend report. This step draws that line.
    whatever it scores.
 2. **It stays inside the declared role**: 철학 정렬 is not flagged "정렬 미흡", its 분류 is
    *Autonomous-eligible* by the derivation gate of
-   [continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) — no new product
+   [continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md) — no new product
    direction, interaction paradigm, dependency or surface, no trade-off only the owner can weigh —
    and it is not marked `Discussion 필요`.
 3. **P6 placed it in 지금**, or it is the decomposition of a direction-level phase already in

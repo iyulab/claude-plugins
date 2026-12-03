@@ -45,7 +45,7 @@ observed is not listed (rule 7.5):
 - structure the next stage or phase needs and the current design cannot carry — a refactor worth
   doing before that work, not after it;
 - a standing track below its gate with nothing startable listed
-  ([continuity-docs.md §4](../../_shared/continuity-docs.md)).
+  ([continuity-docs.md §4](../../_shared/continuity/next-scope.md)).
 
 **Route each gap through the STEP 5 derivation gate, unchanged:**
 

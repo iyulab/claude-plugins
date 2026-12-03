@@ -66,7 +66,7 @@ cover the whole continuity root.
 ### 1. Resolve the continuity root
 
 Same rule as every other skill in this plugin —
-[continuity-docs.md §1](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md). In an umbrella repo,
+[continuity-docs.md §1](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md). In an umbrella repo,
 resolve the root covering what this session is actually about to touch; if that is not yet known,
 ask.
 
@@ -77,7 +77,7 @@ state, not just the doc text: `git status` / `git log -1` since the last handoff
 `HISTORY.md` for what actually shipped, `<root>/STRANDS.md`'s `## 중단됨` section (if the file
 exists) for anything recently sidelined, and recent memory (`MEMORY.md` and relevant memory files)
 touching this root. Run the session-boundary inbox check if the project defines one
-([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)) — what came in since the
+([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) — what came in since the
 last handoff is part of current state. This is not `/iyu:handoff`'s evidence reconstruction — no cycle-log reading, no
 hygiene pass, no migrating anything to `HISTORY.md`. Those stay `/iyu:handoff`'s job; this read grounds
 step 3's judgment in what changed since, it does not redo the archaeology.
@@ -119,7 +119,7 @@ Don't just replay `## In flight` / `## Next` as written — apply judgment to wh
   dependency it doesn't name. Add these as visible insertions, not silent edits.
 - **Find decided work with no row.** Read the project's decision ledger (or `## Decided this session`)
   against `## Next` and `ROADMAP.md`: a decision whose carry-out is not done and has no row is work the
-  lists failed to show ([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)).
+  lists failed to show ([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md)).
   Add it as a visible insertion with the decision's id, classified like any other row.
 - **Object** to anything in `## Next` that no longer looks reasonable given current state — say why,
   and what you'd do instead.
@@ -135,12 +135,12 @@ carries the real payload to step 4 — that's where it's read to spot owner-gate
 the non-code bucket — so a bucket with nothing in it just reads "None" rather than being dropped.
 
 **`## Next` empty, or every item in it blocked → scan `ROADMAP.md` first.** Each startable phase
-there (classified per [continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) —
+there (classified per [continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md) —
 order is not a gate; a direction-only phase is startable as decomposition) is a staleness flag on
 `## Next` and goes to step 4 as a reorder or prerequisite insertion.
 
 **No startable phase in `ROADMAP.md` either → say so, put the goal-gap review
-([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)) first in `## Next`, and
+([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md)) first in `## Next`, and
 recommend `/iyu:backlog-discover` for the wider lanes.** Same closing move `run-cycle`'s
 End-of-Run Report makes when a run ends on `FRONTIER-EXHAUSTED:` with budget left: an empty backlog
 isn't this skill's gap to fill — step 3's synthesis reorders and extends what's already scoped, it
@@ -246,14 +246,14 @@ Every entry left standing keeps its **Registered** date and **Blocks** line from
   is not a Meanwhile line.
 
 When the project keeps a decision ledger
-([continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md)), each decision goes
+([continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md)), each decision goes
 into it as well, in the ledger's own form, and `## Decided this session` carries its ID and the
 to-correct line rather than a second copy of the entry.
 
 **A reorder is applied to `## Next` itself, in the same edit** — self-decided or owner-confirmed.
 Rewrite that section into the decided order (keeping the 코드/비코드 split), and mark the
 `## Decided this session` entry as applied.
-[continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) makes `## Next` the
+[continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md) makes `## Next` the
 authoritative statement of what comes next — what `/iyu:run-cycle` Preparation reads as its opening
 scope — so a decision recorded only in prose is one a later session can start without ever seeing.
 

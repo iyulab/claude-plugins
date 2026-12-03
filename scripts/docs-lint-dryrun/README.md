@@ -3,7 +3,7 @@
 Regression check for the continuity-doc lint,
 [`plugins/iyu/skills/_shared/scripts/docs-lint.sh`](../../plugins/iyu/skills/_shared/scripts/docs-lint.sh),
 which runs the structural checks of
-[`continuity-docs.md` §7](../../plugins/iyu/skills/_shared/continuity-docs.md) by code. Run it after
+[`continuity-docs.md` §7](../../plugins/iyu/skills/_shared/continuity/checks.md) by code. Run it after
 any change to the script or to the §7 rules it implements.
 
 ```powershell

@@ -15,7 +15,7 @@ dispatches that subagent and relays its result. Contract, terms and field owners
 
 ## Process
 
-1. Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1) and
+1. Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1) and
    read `<root>/stages/stages.json` in the current repository only (a contract elsewhere
    belongs to another product). With no contract or no `open` stage, say so, point to
    `/iyu:charter`, and end. The stage is the id in `$ARGUMENTS`, else the `open` one.

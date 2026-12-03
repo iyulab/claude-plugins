@@ -22,7 +22,7 @@ and the irreversible or externally owned decisions. Make reversible choices your
 
 ### 1. Resolve the root and the mode
 
-Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §1). Then:
+Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1). Then:
 
 - **No `<root>/stages/stages.json`** → *first charter*: full interview for the first stage, one-line
   sketches for the rest. In an existing codebase, record what already works in `charter-notes.md` as the baseline; it becomes a
@@ -94,4 +94,4 @@ the first stage `open`, and stop. Recommend `/iyu:drive` as the next step.
 - This skill writes the contract and the notes, and nothing else — product code waits for `drive`.
 - Exactly one stage is `open`; the others are `upcoming` with a sketch.
 - The contract carries order only — no dates, durations or cycle numbers.
-- Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity-docs.md) §5.
+- Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/language.md) §5.
