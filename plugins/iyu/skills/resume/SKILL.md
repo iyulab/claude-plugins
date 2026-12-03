@@ -72,6 +72,11 @@ ask.
 
 ### 2. Read — ground the synthesis, don't redo the archaeology
 
+Start with the digest: `sh "${CLAUDE_SKILL_DIR}/scripts/digest.sh" <root>` — read-only, at most 3KB:
+git state, commits since the handoff was committed, each doc against its size budget, and the
+`## Watching` entries whose Next check date has come with the Check each names. It runs none of those
+checks and replaces no reading.
+
 Read `<root>/HANDOFF.md` and `<root>/ROADMAP.md` as they stand. Then ground judgment in current
 state, not just the doc text: `git status` / `git log -1` since the last handoff, the tail of
 `HISTORY.md` for what actually shipped, `<root>/STRANDS.md`'s `## 중단됨` section (if the file

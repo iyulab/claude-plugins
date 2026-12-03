@@ -16,6 +16,7 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ### Added
 
+- **Resume starts from a short digest.** `resume/scripts/digest.sh <root>` prints, in at most 3KB, the git state, the commits since the handoff was committed, each continuity doc against its budget, a declared backlog source, the age of `## Waiting on you`, and the `## Watching` entries whose Next check date has come with the Check each names. It only reads and runs none of those checks; queries specific to a project stay with its inbox check.
 - **The stop hook now holds a declared backlog source to being read.** In a project with a `Backlog source:` line above the handoff's first section and no `ROADMAP.md`, an early `FRONTIER-EXHAUSTED:` must carry `| backlog-source: read — <what it returned>` on its token line. Without the note, or with `unread`, the hook sends the run back; a source that cannot be read ends the run on `HUMAN-NEEDED:` instead of passing as an empty backlog. The hook still cannot query the source itself — it checks that the run says it did.
 
 ## [1.56.0] — 2026-12-03

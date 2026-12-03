@@ -166,6 +166,9 @@ The four canonical philosophy dimensions live only in
    `walk/scripts/set-missions.sh` (the blind mission setter) has `scripts/walk-setter-dryrun/`: a
    stubbed model pins where it runs and what reaches it, and `-Live` runs the real call against a
    canary project. Run it after any change to the script or to how it calls the model.
+   `resume/scripts/digest.sh` (the session start digest) reads only, runs none of the commands the
+   documents name, and stays under 3KB: `scripts/digest-dryrun/` asserts all three. Run it after any
+   change to the script or to the `## Watching` and `## Waiting on you` field labels.
 9. **A skill's `description`/`when_to_use` is behavior, and the trigger evals are its test.** A
    model-invoked skill that is never chosen does nothing — `mindset` sat at 0/3 until its description
    said what it does and when. After editing either field, run
