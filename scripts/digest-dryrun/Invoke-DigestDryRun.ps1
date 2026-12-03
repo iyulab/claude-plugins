@@ -110,10 +110,19 @@ None
 '@
 
 Test-Case 'due-watching-and-git' (New-Root @{ 'HANDOFF.md' = $handoff } -Git) '2026-10-20' `
-    -contains @('W-1 Upstream fix', 'touch SHOULD-NOT-EXIST', 'watching: 3 entries · 1 due · 1 wait on an event', 'next dated check 10-30',
+    -contains @('W-1 Upstream fix (line 20,', 'touch SHOULD-NOT-EXIST', 'watching: 3 entries · 1 due · 1 wait on an event', 'next dated check 10-30',
         'waiting on you: 2 entries · oldest registered 2026-09-01 · 1 older than 14 days', 'declared Backlog source: the issue tracker',
         'a change after the handoff', '1 commit(s)', 'ROADMAP.md none') `
     -lacks @('later-command', 'release-command')
+
+$history = "# HISTORY`n`n- **2026-10-20** d - x (cycle-04)`n- **2026-10-19** c - x (cycle-03)`n  a wrapped line`n- **2026-10-18** b - x (cycle-02)`n- **2026-10-17** a - x (cycle-01)`n"
+$strands = "# STRANDS`n`n## 진행 중`n- running`n`n## 중단됨 (복귀 검토 후보)`n- parked - 마지막: 2026-10-01`n`n## 완료·졸업`n- done`n"
+$fenced = "# HANDOFF`n`n## Next`n``````text`n## not a section`n```````n- x`n`n## Watching`n- None"
+Test-Case 'line-ranges-to-read' (New-Root @{ 'HANDOFF.md' = $fenced; 'HISTORY.md' = $history; 'STRANDS.md' = $strands }) '2026-10-20' `
+    -contains @('read HANDOFF.md by lines: top 1-2 · "Next" 3-8 · "Watching" 9-10', 'HISTORY.md newest entries: lines 3-6', 'STRANDS.md 중단됨: 1 entry, lines 6-8') `
+    -lacks @('not a section')
+Test-Case 'ranges-it-cannot-give-are-said' (New-Root @{ 'HANDOFF.md' = "# HANDOFF`n"; 'HISTORY.md' = "# HISTORY`n"; 'STRANDS.md' = "# STRANDS`n" }) '2026-10-20' `
+    -contains @('top 1-1', 'HISTORY.md: no list entry found', 'STRANDS.md: no 중단됨 section')
 
 Test-Case 'a-declared-source-is-not-shown-beside-a-roadmap' (New-Root @{ 'HANDOFF.md' = $handoff; 'ROADMAP.md' = "# ROADMAP`n" }) '2026-10-20' `
     -contains @('git: not a repository') -lacks @('declared Backlog source')

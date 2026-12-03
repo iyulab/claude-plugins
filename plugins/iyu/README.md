@@ -182,8 +182,9 @@ Open a session from the files `/iyu:handoff` left, instead of re-deriving the sa
 /iyu:resume "decisions"  # narrow to just the decisions
 ```
 
-Reads `HANDOFF.md`/`ROADMAP.md` as they stand, plus enough current state (git log/status, `HISTORY.md`
-tail, recent memory) to judge whether they still hold — no cycle-log reading, no hygiene pass, no
+Reads the parts of `HANDOFF.md`/`ROADMAP.md` it needs (the current and next work, what waits on you, the
+phases they cite), plus enough current state (git log/status, the newest `HISTORY.md` entries, recent
+memory) to judge whether they still hold — no cycle-log reading, no hygiene pass, no
 migrating anything to `HISTORY.md`; that stays `/iyu:handoff`'s job entirely, so running both is two
 different jobs, not double work. It applies judgment to what it read, not just replaying it: reorder
 "Next" when the recorded priority no longer fits current state, derive prerequisites the plan is

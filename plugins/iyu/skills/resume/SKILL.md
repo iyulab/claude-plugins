@@ -73,19 +73,34 @@ ask.
 ### 2. Read — ground the synthesis, don't redo the archaeology
 
 Start with the digest: `sh "${CLAUDE_SKILL_DIR}/scripts/digest.sh" <root>` — read-only, at most 3KB:
-git state, commits since the handoff was committed, each doc against its size budget, and the
-`## Watching` entries whose Next check date has come with the Check each names. It runs none of those
-checks and replaces no reading.
+git state, commits since the handoff was committed, each doc against its size budget, **the line
+ranges to read**, and the `## Watching` entries whose Next check date has come with the Check each
+names. It runs none of those checks.
 
-Read `<root>/HANDOFF.md` and `<root>/ROADMAP.md` as they stand. Then ground judgment in current
-state, not just the doc text: `git status` / `git log -1` since the last handoff, the tail of
-`HISTORY.md` for what actually shipped, `<root>/STRANDS.md`'s `## 중단됨` section (if the file
-exists) for anything recently sidelined, and recent memory (`MEMORY.md` and relevant memory files)
-touching this root. Run the session-boundary inbox check if the project defines one
-([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) — what came in since the
-last handoff is part of current state. This is not `/iyu:handoff`'s evidence reconstruction — no cycle-log reading, no
-hygiene pass, no migrating anything to `HISTORY.md`. Those stay `/iyu:handoff`'s job; this read grounds
-step 3's judgment in what changed since, it does not redo the archaeology.
+**Read by those ranges, not whole files.** What this skill reads stays in the context for the whole
+work block that follows, so open a part when a step uses it:
+
+| Document | Read now | Open only when |
+|---|---|---|
+| `HANDOFF.md` | the top, `## In flight`, `## Next`, `## Waiting on you` | `## Watching` — an entry that is due, has no readable Next check, or a step 4 entry cites · `## Decided this session` — an entry a `## Next` row cites, or with no decision ledger to check for decided work without a row (step 3) · `## State of play` — a row's premise depends on it |
+| `ROADMAP.md` | its headings (`grep -n '^#'`) and the phases `## Next` cites | `## Next` is empty or blocked (step 3's scan), or a reorder needs the phase's own text — then read that phase; read it whole only for the scan |
+| `HISTORY.md` | the newest entries the digest points at | a premise needs an older one — `grep` it |
+| `STRANDS.md` | the `## 중단됨` range, when the digest counts an entry | — |
+
+For one entry of a long section, read that entry's lines (the digest gives the line of each due one), not
+the section. Reading the rest "to be safe" is the cost this table removes.
+
+A range the digest could not give (no such heading, a file it could not read) means read that document
+as it stands; it never means skip it. A file within its budget and shorter than about 8,000 characters
+is simply read whole.
+
+Then ground judgment in current state, not just the doc text: the digest's git lines, and recent memory
+(`MEMORY.md` and relevant memory files) touching this root. Run the session-boundary inbox check if the
+project defines one ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) — what
+came in since the last handoff is part of current state. This is not `/iyu:handoff`'s evidence
+reconstruction — no cycle-log reading, no hygiene pass, no migrating anything to `HISTORY.md`. Those stay
+`/iyu:handoff`'s job; this read grounds step 3's judgment in what changed since, it does not redo the
+archaeology.
 
 **A stage contract changes what "where things stand" means.** If `<root>/stages/stages.json` has an
 `open` stage ([stages.md](${CLAUDE_SKILL_DIR}/../_shared/stages.md)), read it and its newest

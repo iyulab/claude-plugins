@@ -4,7 +4,8 @@
 # Usage:  sh digest.sh <root>
 #         <root> is the continuity root the caller already resolved (continuity-docs.md section 1).
 # Output: at most 3,000 bytes: git state, commits since the handoff was last committed, the size of
-#         each continuity doc against its budget, the handoff's Updated and Backlog source lines,
+#         each continuity doc against its budget, the line ranges of the handoff's sections, the newest
+#         HISTORY entries and the interrupted strands, the handoff's Updated and Backlog source lines,
 #         the age of ## Waiting on you, and the ## Watching entries whose Next check date has come,
 #         with the Check each one names.
 # Exit:   0. What cannot be read is said so on its line.
@@ -78,6 +79,32 @@ docs_part() {
     printf '%s\n' "${line% ·}"
 }
 
+# Where to read: line ranges, so the session can open the parts it needs and not the whole file.
+map_part() {
+    if [ -r HANDOFF.md ]; then
+        awk "$utf8"'
+            function out() { if (name != "") printf "%s %s %d-%d", (n++ ? " ·" : "read HANDOFF.md by lines:"), name, from, NR - 1 }
+            { sub(/\r$/, "") }
+            FNR == 1 { name = "top"; from = 1 }
+            /^[ \t]*(```|~~~)/ { fence = !fence }
+            !fence && /^##[ \t]/ { if (NR > 1) out(); name = $0; sub(/^##[ \t]+/, "", name); name = "\"" head(name, 24) "\""; from = NR }
+            END { NR++; out(); if (n) print "" }' HANDOFF.md
+    fi
+    if [ -r HISTORY.md ]; then
+        # Newest first, one list item per completed phase.
+        awk '
+            /^- / { if (++n == 1) from = NR; if (n == 4) { to = NR - 1; exit } }
+            n && /^#/ { to = NR - 1; exit }
+            END { if (!n) print "HISTORY.md: no list entry found - read its top"; else printf "HISTORY.md newest entries: lines %d-%d\n", from, (to ? to : NR) }' HISTORY.md
+    fi
+    if [ -r STRANDS.md ]; then
+        awk '
+            /^## / { if (from && !to) to = NR - 1; if ($0 ~ /^## 중단됨/) { from = NR; to = 0 } next }
+            from && !to && /^- / { n++ }
+            END { if (!from) print "STRANDS.md: no 중단됨 section"; else printf "STRANDS.md 중단됨: %d entr%s, lines %d-%d\n", n, (n == 1 ? "y" : "ies"), from, (to ? to : NR) }' STRANDS.md
+    fi
+}
+
 handoff_part() {
     if [ ! -r HANDOFF.md ]; then
         echo 'handoff: none'
@@ -132,7 +159,7 @@ handoff_part() {
         d = date_of(next_check)
         if (next_check == "") unread++
         else if (d == "") undated++
-        else if (d <= now) { due++; due_line[due] = "  " head(title, 80) " (next check " head(next_check, 20) ")\n    check: " head(check == "" ? "none written" : check, 140) }
+        else if (d <= now) { due++; due_line[due] = "  " head(title, 80) " (line " at ", next check " head(next_check, 20) ")\n    check: " head(check == "" ? "none written" : check, 140) }
         else if (soonest == "" || d < soonest) { soonest = d; soonest_text = head(next_check, 20) }
         w = 0
     }
@@ -179,7 +206,7 @@ handoff_part() {
     }
     sec == "watch" {
         if (headed["watch"] ? $0 ~ /^###[ \t]/ : item($0)) {
-            end_watch(); w = 1; check = ""; next_check = ""
+            end_watch(); w = 1; at = FNR; check = ""; next_check = ""
             title = $0; sub(/^(###|[-+*]|[0-9]+\.)[ \t]+/, "", title)
         }
         if (w) {
@@ -209,6 +236,7 @@ handoff_part() {
 {
     printf 'resume digest · %s\n' "$today"
     docs_part
+    map_part
     handoff_part
     git_part
 } | awk -v limit="$limit" '
