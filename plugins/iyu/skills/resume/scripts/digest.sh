@@ -93,35 +93,45 @@ handoff_part() {
     }
     function num(s) { return s + 0 }
     # The first date in s as a day number: YYYY-MM-DD, or MM-DD taken as the occurrence nearest today.
-    function date_of(s,    v, t, best, y, c) {
-        if (match(s, /[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/)) {
-            v = substr(s, RSTART, 10)
-            return days(num(substr(v, 1, 4)), num(substr(v, 6, 2)), num(substr(v, 9, 2)))
-        }
-        if (match(s, /(^|[^0-9-])(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])($|[^0-9-])/)) {
+    function date_of(s,    v, full, at, y, c, best) {
+        full = match(s, /[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) ? RSTART : 0
+        at = match(s, /(^|[^0-9-])(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])($|[^0-9-])/) ? RSTART : 0
+        if (at && (!full || at + 1 < full)) {
             v = substr(s, RSTART, RLENGTH); sub(/^[^0-9]/, "", v)
+            best = ""
             for (y = ty - 1; y <= ty + 1; y++) {
                 c = days(y, num(substr(v, 1, 2)), num(substr(v, 4, 2)))
                 if (best == "" || (c - now) * (c - now) < (best - now) * (best - now)) best = c
             }
             return best
         }
-        return ""
+        if (!full) return ""
+        v = substr(s, full, 10)
+        return days(num(substr(v, 1, 4)), num(substr(v, 6, 2)), num(substr(v, 9, 2)))
     }
-    # The value of a "Label:" field on this line, up to the next field separator.
-    function field(s, label,    p, v) {
-        p = index(s, "**" label "**:")
-        if (p) v = substr(s, p + length(label) + 5)
-        else if ((p = index(s, label ":")) && (p == 1 || substr(s, p - 2, 2) == "- " || substr(s, p - 1, 1) == "*")) v = substr(s, p + length(label) + 1)
-        else return ""
-        sub(/ · \*\*[A-Z].*$/, "", v); sub(/^[ \t*]+/, "", v)
-        return v
+    # The value of a field on this line: "**Label**:", "**Label**", "Label:" or "Label " after a
+    # separator, up to the next field.
+    function field(s, label,    from, p, before, after, v) {
+        from = 1
+        while ((p = index(substr(s, from), label)) > 0) {
+            p += from - 1; from = p + 1
+            before = substr(s, 1, p - 1); after = substr(s, p + length(label), 1)
+            if (before != "" && before !~ /(^[ \t]*([-+]|[0-9]+\.)[ \t]+|\*\*|· |— |: )$/) continue
+            if (after != ":" && after != " " && after != "*") continue
+            v = substr(s, p + length(label))
+            sub(/^[ \t*:]+/, "", v)
+            if (match(v, / · (\*\*)?(Registered|Blocks|Check|Next check|Last seen|Raise when)/)) v = substr(v, 1, RSTART - 1)
+            return v
+        }
+        return ""
     }
     function end_watch(    d) {
         if (!w) return
         watching++
+        gsub(/\*\*/, "", next_check)
         d = date_of(next_check)
-        if (d == "") undated++
+        if (next_check == "") unread++
+        else if (d == "") undated++
         else if (d <= now) { due++; due_line[due] = "  " head(title, 80) " (next check " head(next_check, 20) ")\n    check: " head(check == "" ? "none written" : check, 140) }
         else if (soonest == "" || d < soonest) { soonest = d; soonest_text = head(next_check, 20) }
         w = 0
@@ -132,49 +142,68 @@ handoff_part() {
         if (registered != "") { if (oldest == "" || registered < oldest) { oldest = registered }; if (now - date_of(registered) > 14) stale++ }
         e = 0
     }
+    function section(l,    h) {
+        h = tolower(l)
+        if (h ~ /(^##[ \t]+|[ (])waiting on you([ )]|$)/) return "wait"
+        if (h ~ /(^##[ \t]+|[ (])watching([ )]|$)/) return "watch"
+        return ""
+    }
+    function item(l) { return l ~ /^([-+*]|[0-9]+\.)[ \t]/ && l !~ /^([-+*]|[0-9]+\.)[ \t]+\(?[Nn]one[).]*[ \t]*$/ }
     BEGIN { ty = num(substr(today, 1, 4)); now = days(ty, num(substr(today, 6, 2)), num(substr(today, 9, 2))) }
     {
         sub(/\r$/, "")
-        if (NR == 1) sub(/^\xEF\xBB\xBF/, "")
+        if (FNR == 1) { sub(/^\xEF\xBB\xBF/, ""); fence = 0; sec = ""; top = 1 }
     }
     /^[ \t]*(```|~~~)/ { fence = !fence; next }
     fence { next }
-    /^##[ \t]/ {
-        end_watch(); end_wait(); h = tolower($0); sec = ""
-        if (h ~ /(^##[ \t]+|[ (])waiting on you([ )]|$)/) sec = "wait"
-        else if (h ~ /(^##[ \t]+|[ (])watching([ )]|$)/) sec = "watch"
-        top = 0
+    # First reading: which of the two sections write their entries as ### headings.
+    NR == FNR {
+        if ($0 ~ /^##[ \t]/) sec = section($0)
+        else if (sec != "" && $0 ~ /^###[ \t]/) headed[sec] = 1
         next
     }
-    NR == 1 { top = 1 }
+    /^##[ \t]/ {
+        end_watch(); end_wait(); sec = section($0); top = 0
+        next
+    }
     top && /^(>[ \t]*)?(\*\*)?Updated(\*\*)?[ \t]*:/ { updated = $0 }
     top && /^[ \t>]*(\*\*)?Backlog source(\*\*)?[ \t]*:/ { source = $0 }
-    /^###[ \t]/ {
-        end_watch(); end_wait()
-        if (sec == "watch") { w = 1; title = substr($0, 5); check = ""; next_check = "" }
-        else if (sec == "wait") { e = 1; registered = "" }
+    # A waiting entry is a ### heading (the structure check reads it the same way). A watching entry
+    # is a ### heading too, or, in a section without one, a top-level list item.
+    sec == "wait" {
+        if ($0 ~ /^###[ \t]/) { end_wait(); e = 1; registered = "" }
+        else if (e && registered == "") {
+            if ((v = field($0, "Registered")) != "" && match(v, /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/)) registered = substr(v, 1, 10)
+        } else if (!headed["wait"] && item($0)) loose++
         next
     }
-    sec == "watch" && w {
-        if ((v = field($0, "Check")) != "") check = v
-        if ((v = field($0, "Next check")) != "") next_check = v
-    }
-    sec == "wait" && e && registered == "" {
-        if ((v = field($0, "Registered")) != "" && match(v, /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/)) registered = substr(v, 1, 10)
+    sec == "watch" {
+        if (headed["watch"] ? $0 ~ /^###[ \t]/ : item($0)) {
+            end_watch(); w = 1; check = ""; next_check = ""
+            title = $0; sub(/^(###|[-+*]|[0-9]+\.)[ \t]+/, "", title)
+        }
+        if (w) {
+            if ((v = field($0, "Check")) != "") check = v
+            if ((v = field($0, "Next check")) != "") next_check = v
+        }
     }
     END {
         end_watch(); end_wait()
         if (updated != "") print "updated: " head(updated, 160)
         if (source != "" && roadmap == "no") print "declared " head(source, 200)
-        printf "waiting on you: %d entr%s", waiting, (waiting == 1 ? "y" : "ies")
-        if (oldest != "") printf " · oldest registered %s · %d older than 14 days", oldest, stale
-        print ""
+        if (!waiting && loose) printf "waiting on you: no ### entry · %d list item(s) in the section — read it\n", loose
+        else {
+            printf "waiting on you: %d entr%s", waiting, (waiting == 1 ? "y" : "ies")
+            if (oldest != "") printf " · oldest registered %s · %d older than 14 days", oldest, stale
+            print ""
+        }
         printf "watching: %d entr%s · %d due", watching, (watching == 1 ? "y" : "ies"), due
         if (undated) printf " · %d wait on an event, not a date", undated
+        if (unread) printf " · %d with no readable Next check — read them", unread
         if (soonest_text != "") printf " · next dated check %s", soonest_text
         print ""
         for (i = 1; i <= due; i++) print due_line[i]
-    }' HANDOFF.md
+    }' HANDOFF.md HANDOFF.md
 }
 
 {

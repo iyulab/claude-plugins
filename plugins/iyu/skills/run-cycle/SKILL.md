@@ -413,7 +413,7 @@ This step has two jobs: (a) record what cannot be resolved autonomously, and (b)
 
   **Write the outcome as a token, not as prose.** The Emergent Next Capability line's **value** is one of exactly two markers — the Stop hook searches for them as literal strings, the same way it searches for `HUMAN-NEEDED:`:
   - `FRONTIER-OPEN: <candidate> [autonomous|discussion]` — at least one follow-on was derived.
-  - `FRONTIER-EXHAUSTED: <why, across all three lenses> | goal-gap: cycle <NN> — <what it found> | ladder: <rung acted on, or "no actionable signal — why">` — derivation ran and produced no autonomous-eligible candidate, and this run's goal-gap review is done (the first dry STEP 5 of a run writes `FRONTIER-OPEN: goal-gap review [autonomous]` instead). **Only this token permits early termination.**
+  - `FRONTIER-EXHAUSTED: <why, across all three lenses> | goal-gap: cycle <NN> — <what it found> | ladder: <rung acted on, or "no actionable signal — why">` — derivation ran and produced no autonomous-eligible candidate, and this run's goal-gap review is done (the first dry STEP 5 of a run writes `FRONTIER-OPEN: goal-gap review [autonomous]` instead). With a declared `Backlog source:` and no `ROADMAP.md` the line also carries `| backlog-source: read — <what it returned>`. **Only this token permits early termination.**
     The `ladder:` half is **observability, not enforcement** — it lets a later reader tell "checked, no signal" from "skipped". Write the rung you acted on, or say plainly that there was no signal and why.
 
   Neither token present means derivation was skipped, which is never a valid reason to stop.
@@ -496,7 +496,7 @@ Status: {in-progress | complete}
 - Blocked-on-Human (ledger): {parked scopes, each with blocker + what was already tried (self-unblock check) + what would unblock it — carried forward every cycle until resolved, or "None". These accumulate; they do NOT terminate the run.}
 - Structural Improvements: {each done (ledger id) or scheduled (next scope / roadmap phase) with reason, or "None"}
 - Pending Human Decisions: {decisions needing human input + discussion-class emergent candidates, or "None"}
-- Emergent Next Capability: `FRONTIER-OPEN:` {follow-on(s) derived across user/developer/operator lenses, each tagged autonomous / discussion} — OR — `FRONTIER-EXHAUSTED:` {why, across all three lenses} `| goal-gap: cycle` {NN — what it found} `| ladder:` {rung acted on, or "no actionable signal — why"}. {Exactly one marker, written verbatim: never blank, never untokenized prose — the Stop hook searches this log for the literal string.}
+- Emergent Next Capability: `FRONTIER-OPEN:` {follow-on(s) derived across user/developer/operator lenses, each tagged autonomous / discussion} — OR — `FRONTIER-EXHAUSTED:` {why, across all three lenses} `| goal-gap: cycle` {NN — what it found} `| ladder:` {rung acted on, or "no actionable signal — why"} {With a declared `Backlog source:` and no `ROADMAP.md`, also `| backlog-source: read —` what it returned.} {Exactly one marker, written verbatim: never blank, never untokenized prose — the Stop hook searches this log for the literal string.}
 - Roadmap Revisions: {phase-level changes made to ROADMAP.md, plus completed items migrated to HISTORY.md, or "None"}
 - Next-Cycle Scope: {concrete scope for the next single cycle — from Carry-Forward defects, mid-cycle discoveries, or the top autonomous-eligible Emergent Next Capability. "None" only when the frontier is explicitly exhausted. Do not scope further ahead.}
 ```

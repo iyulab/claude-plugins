@@ -125,6 +125,31 @@ Test-Case 'month-day-just-before-new-year' (New-Root @{ 'HANDOFF.md' = $wrap }) 
 $many = "# HANDOFF`n`n## Watching`n" + ((1..60 | ForEach-Object { "### W-$_ 상대의 답을 기다리는 항목 — 설명이 긴 제목`n- **Check**: ``확인 명령 $_`` · **Next check**: 2026-10-01`n" }) -join '')
 Test-Case 'cut-at-the-cap-on-a-line-boundary' (New-Root @{ 'HANDOFF.md' = $many }) '2026-10-20' -contains @('60 due', 'digest cut at 3000 bytes')
 
+$listed = @'
+# HANDOFF
+
+## Waiting on you
+- **H1** type the stage command. **Registered** 2026-10-01
+- **G1** publish. **Registered** 2026-10-02
+
+## Watching
+> Things that wait on time.
+- **Weekday run**: Check `tail -3 a.log` · `tail -3 b.log` · Next check 10-18 · Last seen 10-17 ok
+- **Key expiry** — Check: `expiry-command` · Next check 11-08 (expires 2026-10-01) · Last seen 10-11
+- **Review**: **Check** tracker tail · **Next check** every resume · **Last seen** 2026-10-01 · nothing
+1. **Signing note**: 확인 `korean-command` · 다음 확인: 다음 resume
+2. **Registry**: Check `registry-command`
+   - **Next check**: 2026-10-19
+'@
+
+Test-Case 'watching-written-as-a-list' (New-Root @{ 'HANDOFF.md' = $listed }) '2026-10-20' `
+    -contains @('watching: 5 entries · 2 due · 1 wait on an event, not a date · 1 with no readable Next check', 'next dated check 11-08',
+        'Weekday run', 'tail -3 a.log` · `tail -3 b.log', 'registry-command', 'waiting on you: no ### entry · 2 list item(s) in the section — read it') `
+    -lacks @('expiry-command', 'korean-command')
+
+Test-Case 'sections-that-say-none' (New-Root @{ 'HANDOFF.md' = "# HANDOFF`n`n## Waiting on you`nNone`n`n## Watching`n- None`n" }) '2026-10-20' `
+    -contains @('waiting on you: 0 entries', 'watching: 0 entries · 0 due') -lacks @('list item')
+
 Test-Case 'no-continuity-documents' (New-Root @{ 'notes.md' = 'x' }) '2026-10-20' -contains @('handoff: none', 'HANDOFF.md none')
 
 if ($failed) { Write-Host "$failed case(s) failed."; exit 1 }

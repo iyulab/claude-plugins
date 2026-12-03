@@ -13,9 +13,10 @@ language — a document should not fragment into two languages across one hygien
 
 **Exception — literal machine-matched tokens stay in English, unmodified, regardless of session
 language:** `HUMAN-NEEDED:`, `BLOCKED-ITEM:`, `FRONTIER-OPEN:`, `FRONTIER-EXHAUSTED:`, `Backlog source:`,
-`backlog-source:`,
+`backlog-source: read` and `backlog-source: unread` (the word after the colon is part of the token),
 and decision IDs (`HD-01`, `D-03`). The Stop hook and cross-run references match these as literal strings; the
 label after the colon, and the rest of the entry, still follows the sentence above. The same holds
 for what the structural-check script matches (§7): `HANDOFF.md`'s `## In flight`, `## Next` and
 `## Waiting on you` headings (a translation may follow in parentheses or after them) and the
-`Registered`, `Blocks`, `Blocker`, `Tried` and `Unblocks` field labels.
+`Registered`, `Blocks`, `Blocker`, `Tried` and `Unblocks` field labels. The session start digest
+reads the `## Watching` heading and its `Check` and `Next check` labels the same way.
