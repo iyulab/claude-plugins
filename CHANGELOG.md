@@ -10,6 +10,8 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+## [1.58.0] — 2026-12-04
+
 ### Changed
 
 - **Resume reads the parts of the continuity docs it uses, not whole files.** The start digest now prints the line ranges of the handoff's sections, the newest `HISTORY.md` entries and the interrupted strands, and step 2 says which of them to read at once and which to open only when a step needs them (`## Watching` entries that are not due, past decisions, roadmap phases nobody cites). What a resumed session reads stays in its context for the whole work block. A range the digest cannot give still means reading that document as it stands.
