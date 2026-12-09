@@ -60,6 +60,7 @@ lines — and fill the report's `## Routing`: each finding's route, and the miss
 
 A few lines: verdict counts, the findings by type with where each went, what was `unverified` and
 why, and the mission concerns. Name what the owner should look at — only the routes that need them.
+End the report with the close-out block (Q · G · H · D): [decision-briefing.md §4](${CLAUDE_SKILL_DIR}/../_shared/decision-briefing.md#4-the-close-out-block--how-a-work-block-ends).
 
 ## Standing rules
 

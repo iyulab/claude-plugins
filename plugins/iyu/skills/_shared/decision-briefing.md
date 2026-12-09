@@ -1,6 +1,6 @@
 # Decision briefing — how a decision goes up to the human
 
-**Contents** — 1. Three entry shapes — do not force one on another · 2. The four parts of a decision-class briefing · 3. Guards
+**Contents** — 1. Three entry shapes — do not force one on another · 2. The four parts of a decision-class briefing · 3. Guards · 4. The close-out block — how a work block ends
 
 **This file is the single definition** of the shape a decision takes when it leaves the agent and
 reaches the person who owns it. Three consumers read it:
@@ -13,7 +13,9 @@ reaches the person who owns it. Three consumers read it:
 
 At the end of `resume` the same entries reach the owner as one coded card — Q (to confirm), G (to
 approve), H (to provide), D (decided) — defined in
-[resume/references/briefing-format.md](../resume/references/briefing-format.md).
+[resume/references/briefing-format.md](../resume/references/briefing-format.md). Every other skill that
+ends a block of work in front of the owner — `drive`, `walk`, `backlog-discover`, and `run-cycle`'s
+End-of-Run Report — closes its chat report with the same blocks (§4).
 
 `handoff` still *writes* the "Waiting on you" section, but only the entry shape (§1) — it names a
 decision-class item in one line and stops there. The four-part briefing below is produced by `resume`,
@@ -159,3 +161,36 @@ grounded fresh in whatever is true when someone is actually about to act on it.
 **Write the briefing in the session's language**, per
 **[continuity-docs.md §5](./continuity/language.md)** — the four-part shape is the
 contract, not the English wording of these examples. Decision IDs (`HD-01`) stay literal.
+
+---
+
+## 4. The close-out block — how a work block ends
+
+A skill that ends a block of work and hands the turn back to the owner — `drive` (on pass or on
+escalation), `walk` (its report), `backlog-discover` (its report), `run-cycle` (the chat surface of the
+End-of-Run Report) — **ends its chat report with the owner-facing blocks of the resume card**, in this
+order, under the session's language labels:
+
+| Block | Holds |
+|---|---|
+| **Q — to confirm** | criterion requests and decisions the project reserves for the owner, each with the recommendation, when the alternative wins, and what stands without a reply |
+| **G — to approve** | gated acts whose decision is settled — each row names the act and **what a yes opens** (that act only) |
+| **H — to provide** | only steps the agent cannot run itself (§1's self-run test), each with what stops it |
+| **D — decided by me** | this block's provisional decisions (and, for `backlog-discover`, the items it adopted), each with its **to correct** line |
+| **Reply** | one line of the reply grammar, built from the codes present |
+
+Row shapes, numbering and the reply grammar are the card's:
+[briefing-format.md §3 · §4](../resume/references/briefing-format.md). An empty block is one line
+("None"); a work block with nothing for the owner ends with four "None" lines and no Reply line.
+
+Why: without it, an owner who reads a work report has to ask for the part they act on — *list the
+decisions and approvals, with a recommendation for each* — after every block, and then answers with a
+blanket "approve all" whose reach nobody stated. The resume card already solved both; the close-out
+block reuses it instead of letting each skill invent a summary.
+
+Guards — the card's, unchanged: no quota (a reversible choice a recommendation settles is a D, never a
+Q or a G); a yes opens one thing; H is tested, not carried over; same facts in one place (the block
+points at the ledger, the proposal or `HANDOFF.md` rather than restating them). The block is a
+summary of what the skill already recorded, not a new place to record it — a decision that exists only
+in the close-out block is lost at the next `/clear`. It does not replace an interactive question a
+skill asks on purpose (`drive`'s pass-or-adjust, `ship` step 0).

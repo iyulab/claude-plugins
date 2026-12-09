@@ -494,7 +494,8 @@ its `BD-` id in the title line so it can be traced and removed), in the position
 allow; mark it `채택됨(잠정)` in the proposal with a one-line **to correct** (`remove phase «…» from
 ROADMAP.md`); and, when the project keeps a decision ledger, add one entry for the batch. Report the
 adopted items in chat, apart from the proposed ones, each with its to-correct line — they entered
-the backlog without the owner, and this is where the owner sees them.
+the backlog without the owner, and this is where the owner sees them. End the chat report with the
+close-out block (Q · G · H · D — the adopted items are its D rows): [decision-briefing.md §4](${CLAUDE_SKILL_DIR}/../_shared/decision-briefing.md#4-the-close-out-block--how-a-work-block-ends).
 
 **Everything else stays in the proposal** and enters `ROADMAP.md` only when a human asks for it, in
 a follow-up turn: outward-looking findings (trends, alternatives, research, positioning, technology

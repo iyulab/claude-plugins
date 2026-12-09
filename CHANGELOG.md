@@ -10,6 +10,10 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+### Changed
+
+- **Every work block ends with the decision card's owner blocks.** `drive` (on pass and on escalation), `walk`, `backlog-discover` and `run-cycle`'s End-of-Run Report now close their chat report with Q (to confirm) · G (to approve, each row naming what a yes opens) · H (to provide) · D (decided, each with its to-correct line), plus one reply line — the same rows and reply grammar the `resume` card uses. Owners no longer have to ask for the decisions and approvals after each block, and a blanket "approve all" no longer has an unstated reach. The block is defined once, in `_shared/decision-briefing.md` §4; empty blocks read "None".
+
 ## [1.58.0] — 2026-12-04
 
 ### Changed

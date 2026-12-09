@@ -108,6 +108,12 @@ Three parts follow — draw them straight from the ledgers the cycles already ma
 
 One closing line, **only when the run ended on `FRONTIER-EXHAUSTED:` with budget still unspent**: the run stopped because the backlog is dry, not because the budget ran out, and its goal-gap review found nothing more inside the declared role — recommend running `/iyu:backlog-discover` for the outward-looking lanes (trends, alternatives, research, positioning) before the next run. This is a pointer for the human, not an invocation: the two skills stay independent (`run-cycle` consumes `ROADMAP.md`, `backlog-discover` feeds it).
 
+**The final chat response ends with the close-out block** (Q · G · H · D) —
+[decision-briefing.md §4](../../_shared/decision-briefing.md#4-the-close-out-block--how-a-work-block-ends): part 2's
+criterion requests are its Q rows, its gated acts G, its resource steps the agent cannot run H; part 3's
+provisional decisions are its D rows. The `RUN-SUMMARY` file keeps the three parts as above; the block is
+how they reach the owner in chat.
+
 If a `RUN-SUMMARY-{date}.md` already exists (a resumed or same-day run), append a new run block rather than overwriting. `TREND.md`-style indexing is out of scope — one file per day is enough.
 
 ## Commit

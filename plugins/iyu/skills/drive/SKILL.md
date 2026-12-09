@@ -95,4 +95,7 @@ stage still lacks (link the evidence file), what was tried and why it did not ra
 invoke `/iyu:handoff`, which records the question under `## Waiting on you`, and end the run;
 `/iyu:resume` briefs it next session.
 
+**End the run's chat report with the close-out block** (Q · G · H · D) — on pass and on escalation
+alike: [decision-briefing.md §4](${CLAUDE_SKILL_DIR}/../_shared/decision-briefing.md#4-the-close-out-block--how-a-work-block-ends). The escalation's single question is its Q (or H, when it asks for a resource).
+
 Output language: [continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/language.md) §5.
