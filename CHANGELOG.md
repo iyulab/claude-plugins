@@ -10,6 +10,8 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+## [1.60.0] — 2026-12-10
+
 ### Changed
 
 - **Typing `/iyu:drive` on a written, unsigned contract signs it.** Signing a charter took one owner turn ("signed") and starting the build another (`/iyu:drive`), and the second carried no information. `drive` now records its own invocation as the sign-off when the contract is written and every stage is still `upcoming`, opens the first stage and starts; charter's closing screen says so. Signing in words without starting still works, `drive` stays user-invoked only, and charter still never starts it — the owner's own command remains the gate. A repository with no contract still stops and points to `/iyu:charter`.
