@@ -86,8 +86,10 @@ Stop interviewing once the open stage can be watched and judged. Remaining unkno
 
 Write `stages.json` and `charter-notes.md` (the owner's answers quoted, each recommendation marked
 taken or overridden). Present one screen: goal, ladder, the open stage's scenarios and bar, the open
-decisions. The contract is signed when the owner says so in the conversation: record the quote, set
-the first stage `open`, and stop. Recommend `/iyu:drive` as the next step.
+decisions. Say on that screen how it gets signed: **typing `/iyu:drive` signs it and starts the first
+stage**; corrections are made by saying them. The owner may also sign in words without starting —
+then record the quote, set the first stage `open`, and stop. Either way this skill never starts
+`drive` itself: the owner's own command is what starts the build.
 
 ## Standing rules
 

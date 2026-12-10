@@ -1,6 +1,6 @@
 ---
 name: drive
-description: Pushes the open stage of a product to its agreed satisfaction bar — implement one failing scenario at a time, have an independent evaluator judge the running build, repeat until the stage passes or needs something only the owner can supply, then show the owner a demo. Use after `/iyu:charter` has a signed stage contract.
+description: Pushes the open stage of a product to its agreed satisfaction bar — implement one failing scenario at a time, have an independent evaluator judge the running build, repeat until the stage passes or needs something only the owner can supply, then show the owner a demo. Use after `/iyu:charter` has written a stage contract — typing it on an unsigned one signs it.
 argument-hint: "[stage id]"
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Write, Edit, TodoWrite, WebFetch, WebSearch, Bash, Agent, Task, Skill, AskUserQuestion
@@ -32,8 +32,14 @@ gap (no stop hook yet): [references/rationale.md](${CLAUDE_SKILL_DIR}/references
 
 1. Resolve `<root>` ([continuity-docs.md](${CLAUDE_SKILL_DIR}/../_shared/continuity/root.md) §1); read
    `<root>/stages/stages.json` in the current repository only (a contract elsewhere
-   belongs to another product). With no contract, no `open` stage, or no owner sign-off recorded in
-   `charter-notes.md`, stop and point to `/iyu:charter` — the goal is the owner's to set.
+   belongs to another product). With no contract, stop and point to `/iyu:charter` — the goal is the
+   owner's to set. **A written contract not yet signed** — no sign-off in `charter-notes.md` and every
+   stage still `upcoming` — is signed by this invocation: the owner typed `/iyu:drive` on it, which is
+   the act charter's closing screen asks for. Record the sign-off in `charter-notes.md` with the
+   invocation as the quote (`/iyu:drive <arguments>` and the date), set the first stage `open`, and go
+   on. Any other state with no `open` stage (every stage `passed`, or a sign-off with nothing open)
+   stops and points to `/iyu:charter`; so does a contract missing scenarios or a bar for its first
+   stage, since there is nothing yet to sign.
 2. Make sure the contract's `run` command works from a clean checkout. If there is none, create the
    smallest script that builds and starts the product and record it as a contract question for the
    owner (the evaluator needs it either way).
