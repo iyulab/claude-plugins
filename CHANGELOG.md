@@ -10,6 +10,10 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+### Changed
+
+- **Claude can start `/iyu:backlog-discover` on its own.** The skill was user-invoked only, so a dry backlog ended every session and run on «type `/iyu:backlog-discover`», and nothing moved until the owner did. It is now model-invocable on a concrete signal — no startable work left after the goal-gap review, an `[auto]` row naming it, or a run that just ended on `FRONTIER-EXHAUSTED:` with budget left — and announces itself first. `resume` and `handoff` write it as an `[auto]` row instead of a pointer, and the run-cycle report names it as the next step. It still never starts while a stage is open or inside a `run-cycle` run, and adoption stays P9 (reversible, listed as D rows).
+
 ## [1.60.0] — 2026-12-10
 
 ### Changed

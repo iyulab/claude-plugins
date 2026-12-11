@@ -80,8 +80,8 @@ Without it, cover the whole session.
    (`/iyu:handoff`) — including when `/iyu:run-cycle` invokes it at the end of a run — say in one line
    that a handoff is running and why, *before* touching any file —
    the rewrite is reversible, but a silent one still surprises whoever is reading the conversation.
-8. **Point, don't brief, when `## Next` is empty.** Scope the goal-gap review as next and name
-   `/iyu:backlog-discover`; do not produce
+8. **Point, don't brief, when `## Next` is empty.** Scope the goal-gap review as next and put
+   `/iyu:backlog-discover` after it as an `[auto]` row (Claude may invoke it); do not produce
    options, a cross-lens read, or a recommendation — see step 4. That stays `resume`'s job.
 
 ## Process
@@ -164,8 +164,8 @@ different jobs, and skipping the second is how a release ends up scheduled mid-p
 
 **`## Next` still empty after this** — carry-forward, mid-session discoveries, and the backlog all
 came up empty. Write the **goal-gap review** (§4) as the next session's scope — one line; the
-review itself is the next run's work, not this skill's — and name `/iyu:backlog-discover` as the
-pointer for the wider, outward-looking lanes. Do
+review itself is the next run's work, not this skill's — and write `/iyu:backlog-discover` after it
+as an `[auto]` row for the wider, outward-looking lanes (model-invocable; this skill does not run it). Do
 not generate options, a cross-lens read, or a recommendation here; that four-part briefing is
 `resume`'s job (rule 5 already reserves it for `resume`, never `handoff`). This mirrors the closing
 line `run-cycle`'s End-of-Run Report and `resume` rule 9 already carry, so all three skills

@@ -59,7 +59,8 @@ cover the whole continuity root.
 9. **Synthesis is judgment over known work, not discovery of new work.** Step 3 and step 4's
    grounding pass operate on what is already on the table — the boundary is what the work is aimed
    at, not whether reading or searching happens. Scoping work nobody has identified yet stays
-   `/iyu:backlog-discover`'s job; a roadmap with no startable phase gets that skill *named*, never invoked.
+   `/iyu:backlog-discover`'s job; a roadmap with no startable phase gets that skill as an `[auto]`
+   row in `## Next` — resume does not run it (rule 7), the continuation after the card does.
 
 ## Process
 
@@ -163,11 +164,12 @@ order is not a gate; a direction-only phase is startable as decomposition) is a 
 
 **No startable phase in `ROADMAP.md` either → say so, put the goal-gap review
 ([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md)) first in `## Next`, and
-recommend `/iyu:backlog-discover` for the wider lanes.** Same closing move `run-cycle`'s
-End-of-Run Report makes when a run ends on `FRONTIER-EXHAUSTED:` with budget left: an empty backlog
-isn't this skill's gap to fill — step 3's synthesis reorders and extends what's already scoped, it
-does not discover unscoped work from nothing (rule 9) — it's a pointer to the skill that does. A
-pointer only: name the recommendation, do not invoke it. Only say this when no startable work is left;
+put `/iyu:backlog-discover` right after it as an `[auto]` row for the wider lanes.** Same closing
+move `run-cycle`'s End-of-Run Report makes when a run ends on `FRONTIER-EXHAUSTED:` with budget left:
+an empty backlog isn't this skill's gap to fill — step 3's synthesis reorders and extends what's
+already scoped, it does not discover unscoped work from nothing (rule 9). resume writes the row and
+does not run it (rule 7); once work is started, Claude invokes that skill itself (it is
+model-invocable). Only say this when no startable work is left;
 an empty `## Waiting on you` with items still in `## Next` is step 4's good outcome, not this one.
 
 ### 4. Settle what needs deciding — decide it, don't hand it back

@@ -3,7 +3,6 @@ name: backlog-discover
 description: Discovers and judges new backlog phases for a project's ROADMAP.md like an owner-manager — runs a convergent/emergent research playbook (vision-gap, trend/competitive research, domain-practice and academic scans, stewardship inspection of dependencies/config/docs/repo hygiene, telemetry reuse, active dogfooding, plus emergent sessions rotated in by symptom) on a persistent per-activity cadence, then synthesizes the findings into a state-of-the-product diagnosis, an evidence-grounded importance ranking, and a dependency-ordered now/next/later staging toward the vision. Always produces a proposal document; adopts into ROADMAP.md only the items the project's own evidence grounds and that stay inside its declared role, and leaves everything else in the proposal for a human.
 when_to_use: Use when the backlog is running dry, when run-cycle reports the feature frontier exhausted, when dependencies or project configuration may have gone stale, or periodically to keep the roadmap fed with philosophy-aligned candidates. An empty or already-recently-run backlog is a deepen-signal — use the product, inspect what you own, then dig into tech-health, research, and positioning in that order — never a done-signal. Fully independent of run-cycle — run-cycle only consumes ROADMAP.md, this skill only feeds it.
 argument-hint: "[--modes <comma-list>] [--symptom <name>] [--propose-only] [--dry-run]"
-disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, TodoWrite, Bash
 ---
 
@@ -137,6 +136,15 @@ rule. **Read it before reading or writing `state.json`**; do not reconstruct the
    they degrade whether or not anyone is looking. Inspect by running the checks, not by
    reasoning about what they would probably say — the run-evidence bar in rule 2 applies here
    in full.
+11. **Model-invoked runs announce first, and only on a concrete signal.** Claude may start this
+   skill on its own — the user does not have to type it — when `## Next` and `ROADMAP.md` hold no
+   startable work after the goal-gap review, when a session continues an `[auto]` row that names
+   this skill, or when a run has just ended on `FRONTIER-EXHAUSTED:` with budget left. Say in one
+   line that a discovery run is starting and why, before touching any file. Never self-invoke while
+   a stage is open (`drive` owns the work then — see «While a stage is open»), inside a
+   `run-cycle` run (that skill consumes the roadmap; this one feeds it, between runs), or when
+   startable work is still listed. Adoption stays rule 1's P9 — reversible and reported in the
+   close-out block's D rows; nothing here opens a gated act.
 
 ## Process
 

@@ -89,5 +89,5 @@ hands the investigation back to the person with the least context on it, which i
 
 **The boundary this does not cross.** Researching to ground a recommendation on a decision that is
 *already on the table* is judgment over known work. Scoping work nobody has identified yet is not —
-that stays `/iyu:backlog-discover`'s job (`resume` rule 9), a name to offer rather than a skill to
-invoke. The line is what the research is aimed at, not whether research happens at all.
+that stays `/iyu:backlog-discover`'s job (`resume` rule 9), a separate step of its own (an `[auto]`
+row Claude may invoke), not research folded into a briefing. The line is what the research is aimed at, not whether research happens at all.

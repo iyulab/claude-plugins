@@ -34,7 +34,7 @@ Productivity toolkit for open-source library maintainers and developers.
 | `/iyu:drive` | Skill | Manual | Push the open stage to its agreed bar with an independent evaluator each round; stops only on pass or a real blocker |
 | `/iyu:accept` | Skill | Manual | Independent verdict on the open stage from the running build — judgment only |
 | `/iyu:walk` | Skill | Manual | Measure the product from its users' purposes: a blind setter writes personas and missions from the stated purpose only, an independent walker tries them on the running product, every finding is routed — changes no product code |
-| `/iyu:backlog-discover` | Skill | Manual | Playbook-driven backlog discovery + diagnose/rank/stage — adopts only grounded, in-role items; proposes the rest |
+| `/iyu:backlog-discover` | Skill | Manual + model-invoked | Playbook-driven backlog discovery + diagnose/rank/stage — adopts only grounded, in-role items; proposes the rest |
 
 ## Commands
 
@@ -190,8 +190,8 @@ different jobs, not double work. It applies judgment to what it read, not just r
 "Next" when the recorded priority no longer fits current state, derive prerequisites the plan is
 missing, and object to anything that no longer looks reasonable — presented as proposals, split into
 코드 작업 / 비코드 작업 (flagging staleness if the tree has moved since the last handoff; an empty
-"Next" gets a pointer to `/iyu:backlog-discover`, not an invocation — synthesis reorders known work, it
-doesn't discover unscoped work). It then **settles** every decision-class item, whether flagged by
+"Next" gets `/iyu:backlog-discover` as an `[auto]` row that resume itself does not run — synthesis
+reorders known work, it doesn't discover unscoped work). It then **settles** every decision-class item, whether flagged by
 `/iyu:handoff` or raised by its own synthesis, the way a capable employee would: grounded options,
 the cross-lens read (근본/정석/표준/세련/철학), trade-offs, and a named recommendation with what it
 locks in — and **that recommendation is the decision**. It is recorded `provisional` in
