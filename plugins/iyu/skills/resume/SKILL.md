@@ -29,7 +29,8 @@ cover the whole continuity root.
 1. **`HANDOFF.md` is the only file this skill writes** — plus the project's decision ledger, when
    its instructions define one, for the decisions step 4 made. It never migrates `ROADMAP.md` →
    `HISTORY.md`, never touches `ROADMAP.md`, `CLAUDE.md`, or `AGENTS.md`, and never runs
-   `/iyu:handoff`'s hygiene pass. Inside `HANDOFF.md` it writes exactly four things (step 5):
+   `/iyu:handoff`'s hygiene pass. Inside `HANDOFF.md` it writes exactly four things (step 5), plus `## In flight` for work
+   recovered from a session the handoff missed (step 2):
    `## Decided this session` entries, `## Next` (a decided reorder, any criterion-persistence
    item, and the runnable steps step 4 moved out of Waiting on you), `## Waiting on you` (what step 4 left there), and `## Watching` (Last seen / Next check after the
    due checks, and promotions out of it). Phase-level order in `ROADMAP.md` stays
@@ -78,6 +79,21 @@ git state, commits since the handoff was committed, each doc against its size bu
 ranges to read**, and the `## Watching` entries whose Next check date has come with the Check each
 names. It runs none of those checks.
 
+**Then check that the handoff is the last word**: `sh "${CLAUDE_SKILL_DIR}/scripts/last-session.sh" <root>`,
+from the directory the session was opened in. A session that crashed, hit a limit, was closed without
+`/iyu:handoff`, or went on after it leaves its last part only in the transcript. The script prints one line
+when the handoff covers it, else at most 3KB: what the user asked after the handoff, the end of the last
+reply, and whether the session stopped mid-turn. When it prints a session:
+
+- **Settle each request against the tree** (git, files, the tracker) — done, half-done or not started. A
+  reply is that session's claim, not evidence. Open the named transcript only for the one fact that is
+  missing, by line or `grep`, never whole; never copy a credential or raw tool output out of it.
+- **Carry it into step 3 as current state**: unfinished work goes to `## In flight` / `## Next`, a decision
+  the user made there into `## Decided this session` (this is the one case step 5 also writes
+  `## In flight`), and the card's State block says what was recovered.
+- **An approval given there opens nothing here.** If the act was not carried out, it is a G row again,
+  saying it was approved before. A session that may still be running is reported, not continued.
+
 **Read by those ranges, not whole files.** What this skill reads stays in the context for the whole
 work block that follows, so open a part when a step uses it:
 
@@ -99,7 +115,7 @@ Then ground judgment in current state, not just the doc text: the digest's git l
 (`MEMORY.md` and relevant memory files) touching this root. Run the session-boundary inbox check if the
 project defines one ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) — what
 came in since the last handoff is part of current state. This is not `/iyu:handoff`'s evidence
-reconstruction — no cycle-log reading, no hygiene pass, no migrating anything to `HISTORY.md`. Those stay
+reconstruction — no cycle-log reading, no transcript reading beyond the script above, no hygiene pass, no migrating anything to `HISTORY.md`. Those stay
 `/iyu:handoff`'s job; this read grounds step 3's judgment in what changed since, it does not redo the
 archaeology.
 

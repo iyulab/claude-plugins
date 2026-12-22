@@ -10,6 +10,10 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+### Added
+
+- **Resume notices what the handoff missed.** `/iyu:resume` trusted `HANDOFF.md` and the commits after it, so a session that crashed, hit a limit, was closed without `/iyu:handoff`, or kept working after it left its last requests and decisions behind. A new read-only script, `resume/scripts/last-session.sh`, compares the time the handoff was written with Claude Code's own transcripts for the folder and prints, in at most 3KB, what the user asked afterwards, the end of the last reply and whether the session stopped mid-turn — or one line when the handoff covers it. Tool output is never shown. Resume settles each recovered request against the tree before recording it, and an approval given in the earlier session does not open a gated act in this one.
+
 ## [1.61.0] — 2026-12-11
 
 ### Changed

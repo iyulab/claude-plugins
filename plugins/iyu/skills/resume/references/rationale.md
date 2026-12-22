@@ -81,3 +81,14 @@ opening it. The command cannot be invoked by the model at all (`disable-model-in
 an approval-shaped wait — it is the self-run test's third row, "a command only a user may invoke". Routing
 it there reuses an existing shape instead of adding a fourth marker (`[owner types]`) that would need its
 own reply grammar, and it puts the step where owners already look for what only they can do.
+
+## Why resume looks past the handoff
+
+A handoff describes the moment it was written. The sessions that most need one, those that crash, hit a
+usage limit, or are closed in a hurry, are the ones that do not write it, and a session that keeps working
+after its handoff makes that handoff wrong without touching it. Commits after the handoff show part of
+this; a request nobody finished and a decision given in chat show up in no file at all. The transcript has
+them, but reading a transcript costs more than the whole resume, so a script reads it and prints only the
+user's words, the end of the last reply and whether the session stopped mid-turn. An approval found there
+is not carried over: the session that asked may have acted on it already, and the state it was given for
+may have changed.

@@ -169,6 +169,10 @@ The four canonical philosophy dimensions live only in
    `resume/scripts/digest.sh` (the session start digest) reads only, runs none of the commands the
    documents name, and stays under 3KB: `scripts/digest-dryrun/` asserts all three. Run it after any
    change to the script or to the `## Watching` and `## Waiting on you` field labels.
+   `resume/scripts/last-session.sh` (what earlier sessions did after the handoff) reads Claude Code's
+   own transcripts, whose format is undocumented: it skips what it does not recognize, never prints tool
+   output, and stays under 3KB. `scripts/last-session-dryrun/` asserts that on synthetic transcripts —
+   run it after any change, and once against a real transcript after a Claude Code upgrade.
 9. **A skill's `description`/`when_to_use` is behavior, and the trigger evals are its test.** A
    model-invoked skill that is never chosen does nothing — `mindset` sat at 0/3 until its description
    said what it does and when. After editing either field, run
