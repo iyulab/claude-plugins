@@ -74,232 +74,36 @@ ask.
 
 ### 2. Read — ground the synthesis, don't redo the archaeology
 
-Start with the digest: `sh "${CLAUDE_SKILL_DIR}/scripts/digest.sh" <root>` — read-only, at most 3KB:
-git state, commits since the handoff was committed, each doc against its size budget, **the line
-ranges to read**, and the `## Watching` entries whose Next check date has come with the Check each
-names. It runs none of those checks.
+Run both, from the directory the session was opened in (read-only, at most 3KB each):
 
-**Then check that the handoff is the last word**: `sh "${CLAUDE_SKILL_DIR}/scripts/last-session.sh" <root>`,
-from the directory the session was opened in. A session that crashed, hit a limit, was closed without
-`/iyu:handoff`, or went on after it leaves its last part only in the transcript. The script prints one line
-when the handoff covers it, else at most 3KB: what the user asked after the handoff, the end of the last
-reply, and whether the session stopped mid-turn. When it prints a session:
+```sh
+sh "${CLAUDE_SKILL_DIR}/scripts/digest.sh" <root>        # git state, line ranges to read, due Watching entries
+sh "${CLAUDE_SKILL_DIR}/scripts/last-session.sh" <root>  # what earlier sessions did after the handoff was written
+```
 
-- **Settle each request against the tree** (git, files, the tracker) — done, half-done or not started. A
-  reply is that session's claim, not evidence. Open the named transcript only for the one fact that is
-  missing, by line or `grep`, never whole; never copy a credential or raw tool output out of it.
-- **Carry it into step 3 as current state**: unfinished work goes to `## In flight` / `## Next`, a decision
-  the user made there into `## Decided this session` (this is the one case step 5 also writes
-  `## In flight`), and the card's State block says what was recovered.
-- **An approval given there opens nothing here.** If the act was not carried out, it is a G row again,
-  saying it was approved before. A session that may still be running is reported, not continued.
-
-**Read by those ranges, not whole files.** What this skill reads stays in the context for the whole
-work block that follows, so open a part when a step uses it:
-
-| Document | Read now | Open only when |
-|---|---|---|
-| `HANDOFF.md` | the top, `## In flight`, `## Next`, `## Waiting on you` | `## Watching` — an entry that is due, has no readable Next check, or a step 4 entry cites · `## Decided this session` — an entry a `## Next` row cites, or with no decision ledger to check for decided work without a row (step 3) · `## State of play` — a row's premise depends on it |
-| `ROADMAP.md` | its headings (`grep -n '^#'`) and the phases `## Next` cites | `## Next` is empty or blocked (step 3's scan), or a reorder needs the phase's own text — then read that phase; read it whole only for the scan |
-| `HISTORY.md` | the newest entries the digest points at | a premise needs an older one — `grep` it |
-| `STRANDS.md` | the `## 중단됨` range, when the digest counts an entry | — |
-
-For one entry of a long section, read that entry's lines (the digest gives the line of each due one), not
-the section. Reading the rest "to be safe" is the cost this table removes.
-
-A range the digest could not give (no such heading, a file it could not read) means read that document
-as it stands; it never means skip it. A file within its budget and shorter than about 8,000 characters
-is simply read whole.
-
-Then ground judgment in current state, not just the doc text: the digest's git lines, and recent memory
-(`MEMORY.md` and relevant memory files) touching this root. Run the session-boundary inbox check if the
-project defines one ([continuity-docs.md §6](${CLAUDE_SKILL_DIR}/../_shared/continuity/inbox.md)) — what
-came in since the last handoff is part of current state. This is not `/iyu:handoff`'s evidence
-reconstruction — no cycle-log reading, no transcript reading beyond the script above, no hygiene pass, no migrating anything to `HISTORY.md`. Those stay
-`/iyu:handoff`'s job; this read grounds step 3's judgment in what changed since, it does not redo the
-archaeology.
-
-**A stage contract changes what "where things stand" means.** If `<root>/stages/stages.json` has an
-`open` stage ([stages.md](${CLAUDE_SKILL_DIR}/../_shared/stages.md)), read it and its newest
-`evidence/` file, and lead the synthesis with the open stage: its id, scenarios passing x/y, the latest
-verdict, and every `owner_decisions` entry still `open` — each with the stage it opens, the one that
-unlocks the most first. The next step it proposes is `/iyu:drive` (or `/iyu:charter` when the stage is
-`passed` and the next is `upcoming`) — both are user-invoked only (`disable-model-invocation`), so by
-step 4's self-run test that step is an **H** row ("type `/iyu:drive <stage>`"), never an `[auto]` row
-and never an `[after Gn]` that a yes from the owner would open; whatever depends on it is
-`[after Hn]`. A stage whose newest evidence is `fail`/`unverified` with
-`status: open` is an interrupted drive; say so.
-
-No `HANDOFF.md` → say so, point at `ROADMAP.md` or `/iyu:backlog-discover` if neither exists, and
-stop — there is nothing to resume.
+Then follow [references/step-2-read.md](${CLAUDE_SKILL_DIR}/references/step-2-read.md): which ranges to read now and which only when a step uses them,
+how recovered requests are settled, and what an open stage contract changes. No `HANDOFF.md` → say so,
+point at `ROADMAP.md` or `/iyu:backlog-discover` if neither exists, and stop.
 
 ### 3. Synthesize and present In flight + Next
 
-Don't just replay `## In flight` / `## Next` as written — apply judgment to what step 2 surfaced:
-
-- **Flag staleness.** If `## In flight` describes something half-done but the tree is clean, or the
-  last commit contradicts what `## Next` assumes, say so before presenting either — a stale doc handed
-  over silently defeats the point of resuming from it.
-- **Surface a recent interruption.** If `STRANDS.md`'s `## 중단됨` has an entry interrupted within
-  roughly the last session (freshest `마지막` entry relative to `HANDOFF.md`'s own last-updated
-  date), treat it as an objection: judge whether to resume `{strand}` now or keep the current order,
-  and carry that call into step 4 as a decision ("`{strand}` 재개를 X 앞에 둠 — 이유 …, to correct:
-  …"), never as a question back to the owner. This is not new discovery
-  (rule 9): the strand is already-known, already-scoped work being reordered, not scoped from
-  scratch. An entry that has stayed interrupted far longer than one session is not this skill's
-  concern — that is `/iyu:backlog-discover`'s `dormant-strand-review`, which judges reignite,
-  shrink-and-resume, or retire with evidence rather than a scheduling nudge.
-- **Reorder** when the recorded priority no longer fits current state (a dependency landed, a blocker
-  resolved, an external deadline shifted) — show the new order next to the recorded one, with the
-  reason (step 4 decides it).
-- **Derive prerequisites** the plan is missing — a step it silently assumes is already done, a
-  dependency it doesn't name. Add these as visible insertions, not silent edits.
-- **Find decided work with no row.** Read the project's decision ledger (or `## Decided this session`)
-  against `## Next` and `ROADMAP.md`: a decision whose carry-out is not done and has no row is work the
-  lists failed to show ([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md)).
-  Add it as a visible insertion with the decision's id, classified like any other row.
-- **Object** to anything in `## Next` that no longer looks reasonable given current state — say why,
-  and what you'd do instead.
-
-This is judgment over what the continuity docs and current state already contain — not discovery of new work.
-Discovering work nobody has scoped yet stays `/iyu:backlog-discover`'s job (rule 9); if that's what's
-actually needed, recommend it, don't attempt it here.
-
-**Split each list into 코드 작업 / 비코드 작업.** Code work is anything that changes what ships
-(source, tests, config, build). Non-code work is everything else the continuity docs track — docs, an
-issue draft, a roadmap edit, a release or external-communication step. The presentation split is what
-carries the real payload to step 4 — that's where it's read to spot owner-gated acts, which live in
-the non-code bucket — so a bucket with nothing in it just reads "None" rather than being dropped.
-
-**`## Next` empty, or every item in it blocked → scan `ROADMAP.md` first** (a project with a
-`Backlog source:` line and no roadmap file: that source,
-[continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md)). Each startable phase
-there (classified per [continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md) —
-order is not a gate; a direction-only phase is startable as decomposition) is a staleness flag on
-`## Next` and goes to step 4 as a reorder or prerequisite insertion.
-
-**No startable phase in `ROADMAP.md` either → say so, put the goal-gap review
-([continuity-docs.md §4](${CLAUDE_SKILL_DIR}/../_shared/continuity/next-scope.md)) first in `## Next`, and
-put `/iyu:backlog-discover` right after it as an `[auto]` row for the wider lanes.** Same closing
-move `run-cycle`'s End-of-Run Report makes when a run ends on `FRONTIER-EXHAUSTED:` with budget left:
-an empty backlog isn't this skill's gap to fill — step 3's synthesis reorders and extends what's
-already scoped, it does not discover unscoped work from nothing (rule 9). resume writes the row and
-does not run it (rule 7); once work is started, Claude invokes that skill itself (it is
-model-invocable). Only say this when no startable work is left;
-an empty `## Waiting on you` with items still in `## Next` is step 4's good outcome, not this one.
+Follow [references/step-3-synthesize.md](${CLAUDE_SKILL_DIR}/references/step-3-synthesize.md): flag staleness and a recent interruption, reorder, derive
+missing prerequisites, find decided work with no row, object — over known work only (rule 9) — and
+split the result into code and non-code work.
 
 ### 4. Settle what needs deciding — decide it, don't hand it back
 
-Two sources feed this step: handoff's `## Waiting on you` entries, and the reorder / prerequisite /
-objection proposals step 3 raised. A proposal from step 3 is decision-class the moment it changes what
-ships or in what order — where a decision came from doesn't change how it's handled.
-
-**The default is that you decide.** Handing a decision up as a question gives the owner both the
-work and the wait. A recommendation, once formed, *is* the decision: recorded `provisional` in step
-5 and presented for correction, not for an answer. What reaches the owner as something to *supply*
-is only what you genuinely cannot — a resource from outside, the owner's hand on a gated act, or a
-criterion.
-
-**Run the due checks of `## Watching` first** (those whose Next check has come): each Check is a read-only
-command, so run it, update Last seen / Next check, and decide per **Raise when** — fired → it becomes a
-Waiting on you entry or a decision here; a due entry whose Check cannot be run → promote it to Waiting on
-you (the list must not go stale in silence); unchanged → it stays and is only counted in the card.
-
-A Check that shows the third party **already answered** (the tracker turn is yours) takes the entry out of
-`## Watching`: it is startable work, so it goes to `## Next` as `[auto]` and the card says the handoff list was stale.
-
-For each entry, classify and handle:
-
-- **Resource-blocked** (blocker · tried · unblocks) — re-run the self-unblock check (the same
-  "Self-unblock before parking" logic `run-cycle` applies): is the resource *actually* still missing?
-  Time has passed since it was parked. Still blocked → it stays in Waiting on you — unless it turns out the owner is not the resource and the
-  agent can check it by command (waiting on time or a third party): then it moves to `## Watching`. Resolved →
-  say so and drop it. **Then split it by what you can run yourself** — the self-run test
-  ([decision-briefing.md §1](${CLAUDE_SKILL_DIR}/../_shared/decision-briefing.md)), on every such entry,
-  carried ones included: a step you can run now with no gate moves to `## Next` as `[auto]`, a runnable but
-  gated one is a G, and only a step you cannot run stays as an H, saying what stops you.
-- **Decision-class** — brief it per
-  [decision-briefing.md §2](${CLAUDE_SKILL_DIR}/../_shared/decision-briefing.md): the decision in one
-  line, **at least two grounded options** (feasibility and cost from what you read in step 2 or the
-  grounding pass below — never invented), the **cross-lens read**
-  ([decision-lenses.md](${CLAUDE_SKILL_DIR}/../_shared/decision-lenses.md), only the lenses that
-  separate the leading options), and a **named recommendation** with what it locks in. **Then decide
-  it**: the recommendation is the provisional decision. Present it as "결정: X — 트레이드오프 …,
-  이견 있으면 알려주세요", never as "A와 B 중 어느 쪽으로 할까요?".
-  - **Decide ≠ act.** If carrying the decision out needs an act the central policy gates on a human —
-    `git push`, publish/release, registering a GitHub issue, a major-version bump — or an act that is
-    irreversible outside this repo, the *decision* is still made and recorded; only the *act* goes to
-    Waiting on you, in the resource-blocked shape where the owner is the resource: **blocker** = the
-    gate · **tried** = decision settled (`→ Decided this session`) · **unblocks** = approval to run
-    `<the act>`. Confidence never lifts the gate; the gate never un-makes the decision.
-  - The step-3 split (코드/비코드) is how you spot such acts: a code decision reverses through git and
-    has none; a non-code decision is where push/publish/registration live.
-- **Criterion request** — reachable only *after* the grounding pass, when the decision still will not
-  settle because (a) the lenses conflict irreducibly, or (d) a criterion does exist but is ambiguous
-  here or, followed faithfully, lands somewhere common sense says is wrong (decision-lenses.md's
-  cause table). **Do not ask the owner to pick an option — ask for the criterion.** Name the criterion
-  and where it breaks, propose the revised criterion, and **decide under it** (provisional, as
-  above): "판단기준 X가 이 지점에서 모호/상식에 반함 → X′로 보완 제안, X′ 기준으로는 Y로 결정. X′를
-  확정해 주세요." The decision does not wait for the answer; only its gated act, if any, does.
-
-**Grounding pass — settle the unknown instead of reporting it.** When a recommendation does not form
-on the first pass, close the gap before writing anything:
-
-- **Name the one unknown that separates the leading options.** Not everything unknown about the
-  decision — the single thing whose answer would move the pick. If nothing would, there is no gap and
-  the recommendation was already available.
-- **Settle it, bounded (~5 min per entry)**, per decision-lenses.md's cause table — (b) read the
-  file/test/dependent or `WebSearch`/`WebFetch` the convention; (c) derive the missing criterion
-  from CLAUDE.md/README and
-  [philosophy-alignment-guide.md](${CLAUDE_SKILL_DIR}/../mindset/references/philosophy-alignment-guide.md) and recommend it with the option it
-  implies. Run the cheap command rather than naming it. Only (a) and (d) become criterion requests,
-  and only once (b) and (c) are ruled out.
-- **If the bounded search came back empty, say what you searched**, not only what is still unknown.
-
-This does not widen the skill (rule 9). Grounding a decision that is *already on the table* is
-judgment over known work. Scoping work nobody has identified yet is still `/iyu:backlog-discover`'s
-job.
-
-**After this step, Waiting on you holds only resource-blocked entries (external, or an owner-gated
-act) and criterion requests.** A decision-class entry never remains there as an open question.
-Nothing to decide → "None", and move straight to confirming In flight / Next. Do not manufacture a
-decision to fill the section.
+Follow [references/step-4-settle.md](${CLAUDE_SKILL_DIR}/references/step-4-settle.md) for the due `## Watching` checks, every `## Waiting on you` entry, and
+every proposal step 3 raised. What must hold whatever the entry: a recommendation, once formed, *is*
+the decision, recorded `provisional`; the one unknown that separates the options is searched for, bounded,
+before anything is called unknown; a gated act stays gated however sure the decision is (rule 3); what is
+left for the owner is a resource, an act only they can open, or a criterion (rule 4).
 
 ### 5. Record immediately, then take feedback
 
-**Record before presenting, and do not wait to record.** Every decision step 4 made goes into
-`<root>/HANDOFF.md`'s `## Decided this session` (create the section if absent) in the shape
-`/iyu:handoff` uses — decision · trade-off · **to correct: <the reverse action>** — marked
-`provisional`, with the lenses that carried it. In the same edit, rewrite `## Waiting on you` to what
-step 4 left there: a flag that got decided moves out (its gated act, if any, stays as a
-resource-blocked entry pointing at the decision); criterion requests go in; a step the self-run test
-found runnable moves to `## Next`. Do this now, not at the
-next `/iyu:handoff` — a session that ends first must not lose it.
-
-Every entry left standing keeps its **Registered** date and **Blocks** line from `/iyu:handoff`
-(a new one gets today's date) and gains the two lines only this step can write:
-
-- **Default** — what stands while the owner has not answered: the provisional decision the entry
-  waits on, or, for a criterion request, the decision taken under the proposed criterion.
-- **Meanwhile** — what work proceeds without it, and what does not. **Never the gated act itself**:
-  silence does not run a push, a release, or an issue registration (rule 3), so "on no reply: publish"
-  is not a Meanwhile line.
-
-When the project keeps a decision ledger
-([continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md)), each decision goes
-into it as well, in the ledger's own form, and `## Decided this session` carries its ID and the
-to-correct line rather than a second copy of the entry.
-
-**A reorder is applied to `## Next` itself, in the same edit** — self-decided or owner-confirmed.
-Rewrite that section into the decided order (keeping the 코드/비코드 split), and mark the
-`## Decided this session` entry as applied.
-[continuity-docs.md §2](${CLAUDE_SKILL_DIR}/../_shared/continuity/documents.md) makes `## Next` the
-authoritative statement of what comes next — what `/iyu:run-cycle` Preparation reads as its opening
-scope — so a decision recorded only in prose is one a later session can start without ever seeing.
-
-**`ROADMAP.md` is still not this skill's to write (rule 1).** `/iyu:handoff` reads
-`## Decided this session` as an inherited fact and carries a reorder into `ROADMAP.md`; an entry
-marked applied means applied *to `## Next`* only.
+**Record before presenting**, per [references/step-5-record.md](${CLAUDE_SKILL_DIR}/references/step-5-record.md): decisions into `## Decided this session`
+(and the project's decision ledger), the decided order into `## Next` itself, and what is left into
+`## Waiting on you` with its **Default** and **Meanwhile** lines. A session that ends first must not lose it.
 
 **Feedback is how the criteria get corrected — handle it, don't just transcribe it.** This applies
 when an answer arrives later in the same conversation, after step 6 has presented and stopped —

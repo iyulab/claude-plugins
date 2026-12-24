@@ -10,6 +10,10 @@ bugs or docs. MAJOR is never bumped automatically.
 
 ## [Unreleased]
 
+### Changed
+
+- **`/iyu:resume` carries less text through a session.** Its `SKILL.md` was about 27,000 characters, and a loaded skill comes back whole after every compaction, long after the session has been opened. The body is now an entry of under 12,000 characters — the rules, one paragraph per step, how the owner's answers are handled, and the closing card — and the procedure of steps 2 to 5 sits in `references/step-2-read.md` to `step-5-record.md`, each read when its step starts. The procedure itself is unchanged, and step and rule numbers stay the same.
+
 ## [1.62.0] — 2026-12-22
 
 ### Added
